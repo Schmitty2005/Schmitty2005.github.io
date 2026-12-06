@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.views: Class TTableView</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TTableView"></span><h1 class="cio">Class TTableView</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.widgets.views.html">bui.widgets.views</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TTableView = class(<a class="normal" href="bui.widgets.views.TRowView.html">TRowView</a>)</code></p>
+<h2 class="description">Description</h2>
+<div class="nodescription">No description available, ancestor TRowView description follows</div><p>
+The shared machinery of the views.</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="ancestor"><a class="normal" href="bui.toolkit.widget.TWidget.html">TWidget</a></li>
+<li class="ancestor"><a class="normal" href="bui.widgets.views.TRowView.html">TRowView</a></li>
+<li class="thisitem">TTableView</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.widgets.views.TTableView.html#Toggled">Toggled</a></strong>: TSignal&lt;Int&gt;;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#RowCount">RowCount</a></strong>(): Int; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#RowText">RowText</a></strong>(ARow: Int): string; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#HeaderHeight">HeaderHeight</a></strong>(): Float32; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#ContentWidth">ContentWidth</a></strong>(): Float32; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#PaintRow">PaintRow</a></strong>(ACanvas: ICanvas; ARow: Int; const R: TRectF; ASelected: Boolean); override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#PaintHeader">PaintHeader</a></strong>(ACanvas: ICanvas); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#RowRole">RowRole</a></strong>(): <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#DescribeRow">DescribeRow</a></strong>(ARow: Int; ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#DescribeHeader">DescribeHeader</a></strong>(ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>; const AOrigin: TPointF); override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#HeaderClicked">HeaderClicked</a></strong>(AX: Float32); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#RowClicked">RowClicked</a></strong>(ARow: Int; AX: Float32): Boolean; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#PointerDown">PointerDown</a></strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#PointerMove">PointerMove</a></strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#PointerUp">PointerUp</a></strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#ReleaseHandlers">ReleaseHandlers</a></strong>(); override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.widgets.views.TTableView.html#Create">Create</a></strong>(AParent: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#SortBy">SortBy</a></strong>(AColumn: Int; AAscending: Boolean);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#ModelRow">ModelRow</a></strong>(AViewRow: Int): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.views.TTableView.html#ColumnWidth">ColumnWidth</a></strong>(AColumn: Int): Float32;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.views.TTableView.html#SetColumnWidth">SetColumnWidth</a></strong>(AColumn: Int; AWidth: Float32);</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#Model">Model</a></strong>: <a href="bui.widgets.views.ITableModel.html">ITableModel</a> read FModel write SetModel;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#SortColumn">SortColumn</a></strong>: Int read FSortColumn;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#SortKey">SortKey</a></strong>: <a href="bui.widgets.views.html#TCellSortKey">TCellSortKey</a> read FSortKey write FSortKey;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#HeaderSort">HeaderSort</a></strong>: Boolean read FHeaderSort write FHeaderSort;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#CheckColumn">CheckColumn</a></strong>: Int read FCheckColumn write FCheckColumn;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.views.TTableView.html#CellIcon">CellIcon</a></strong>: <a href="bui.widgets.views.html#TCellIcon">TCellIcon</a> read FCellIcon write FCellIcon;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Toggled"></span><code><strong>Toggled</strong>: TSignal&lt;Int&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Emitted with the model row when its check box is clicked (or pressed by an assistive technology); the owner changes the model.</p>
+</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowCount"></span><code>function <strong>RowCount</strong>(): Int; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowText"></span><code>function <strong>RowText</strong>(ARow: Int): string; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="HeaderHeight"></span><code>function <strong>HeaderHeight</strong>(): Float32; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="ContentWidth"></span><code>function <strong>ContentWidth</strong>(): Float32; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PaintRow"></span><code>procedure <strong>PaintRow</strong>(ACanvas: ICanvas; ARow: Int; const R: TRectF; ASelected: Boolean); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PaintHeader"></span><code>procedure <strong>PaintHeader</strong>(ACanvas: ICanvas); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowRole"></span><code>function <strong>RowRole</strong>(): <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="DescribeRow"></span><code>procedure <strong>DescribeRow</strong>(ARow: Int; ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="DescribeHeader"></span><code>procedure <strong>DescribeHeader</strong>(ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>; const AOrigin: TPointF); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="HeaderClicked"></span><code>procedure <strong>HeaderClicked</strong>(AX: Float32); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowClicked"></span><code>function <strong>RowClicked</strong>(ARow: Int; AX: Float32): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PointerDown"></span><code>function <strong>PointerDown</strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PointerMove"></span><code>function <strong>PointerMove</strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PointerUp"></span><code>function <strong>PointerUp</strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ReleaseHandlers"></span><code>procedure <strong>ReleaseHandlers</strong>(); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(AParent: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SortBy"></span><code>procedure <strong>SortBy</strong>(AColumn: Int; AAscending: Boolean);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ModelRow"></span><code>function <strong>ModelRow</strong>(AViewRow: Int): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ColumnWidth"></span><code>function <strong>ColumnWidth</strong>(AColumn: Int): Float32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetColumnWidth"></span><code>procedure <strong>SetColumnWidth</strong>(AColumn: Int; AWidth: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Model"></span><code>property <strong>Model</strong>: <a href="bui.widgets.views.ITableModel.html">ITableModel</a> read FModel write SetModel;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SortColumn"></span><code>property <strong>SortColumn</strong>: Int read FSortColumn;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SortKey"></span><code>property <strong>SortKey</strong>: <a href="bui.widgets.views.html#TCellSortKey">TCellSortKey</a> read FSortKey write FSortKey;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Orders the columns by this text instead of the cells' own, so a cell can show a size or a date while sorting by its number; the rows are model rows. Nil: the cells.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="HeaderSort"></span><code>property <strong>HeaderSort</strong>: Boolean read FHeaderSort write FHeaderSort;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Whether a click on a header sorts by its column (the default); off for a list whose order means something, such as a server list.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CheckColumn"></span><code>property <strong>CheckColumn</strong>: Int read FCheckColumn write FCheckColumn;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The column drawn as check boxes instead of text: a cell is checked when its text is '1' (so the column also sorts, unchecked first). -1: none. Clicking a box emits Toggled and selects nothing.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CellIcon"></span><code>property <strong>CellIcon</strong>: <a href="bui.widgets.views.html#TCellIcon">TCellIcon</a> read FCellIcon write FCellIcon;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Icons before the cells' text, drawn at 16 x 16 in their own colours (a file list's folder and file icons); the rows are model rows.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

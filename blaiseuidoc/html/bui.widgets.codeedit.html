@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.codeedit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.widgets.codeedit</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+TCodeEditor (M7): a line-virtualised source editor with a line-number gutter and syntax-highlighting hooks.
+
+<p>The text is a list of lines; only the visible lines are shaped (one TTextLine each, cached until the line changes) and painted, so large files stay cheap. Highlighting goes through IHighlighter, which turns a line and the state left by the previous line (for multi-line comments) into coloured spans; TPascalHighlighter is included. Positions are (line, byte offset) pairs on grapheme boundaries. Lines are laid out left to right without bidi reordering or wrapping, as code editors usually do.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TTokenSpan.html"><code>TTokenSpan</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.widgets.codeedit.IHighlighter.html"><code>IHighlighter</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.codeedit.TPascalHighlighter.html"><code>TPascalHighlighter</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TCodePos.html"><code>TCodePos</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TCodeMark.html"><code>TCodeMark</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TLineDecoration.html"><code>TLineDecoration</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TCodeProblem.html"><code>TCodeProblem</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TFoldRegion.html"><code>TFoldRegion</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TTextChange.html"><code>TTextChange</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.codeedit.TTextEdit.html"><code>TTextEdit</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.codeedit.TEditStep.html"><code>TEditStep</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.codeedit.TTextDocument.html"><code>TTextDocument</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.codeedit.TCodeEditor.html"><code>TCodeEditor</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#CodePos">CodePos</a></strong>(ALine, ACol: Int): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#CodeMark">CodeMark</a></strong>(ALine, ACol, ALength: Int): <a href="bui.widgets.codeedit.TCodeMark.html">TCodeMark</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#LineDecoration">LineDecoration</a></strong>(ALine: Int; AGlyph: <a href="bui.widgets.codeedit.html#TGutterGlyph">TGutterGlyph</a>; const AColor, ABackground: TColor): <a href="bui.widgets.codeedit.TLineDecoration.html">TLineDecoration</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#CodeProblem">CodeProblem</a></strong>(ALine, ACol, ALength: Int; const AColor: TColor; const AMessage: string): <a href="bui.widgets.codeedit.TCodeProblem.html">TCodeProblem</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#FoldRegion">FoldRegion</a></strong>(AStartLine, AEndLine: Int): <a href="bui.widgets.codeedit.TFoldRegion.html">TFoldRegion</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.html#TokenColour">TokenColour</a></strong>(AKind: <a href="bui.widgets.codeedit.html#TTokenKind">TTokenKind</a>; ADark: Boolean): TColor;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TTokenKind">TTokenKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TTokenSpans">TTokenSpans</a></strong> = array of <a href="bui.widgets.codeedit.TTokenSpan.html">TTokenSpan</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TCodeMarks">TCodeMarks</a></strong> = array of <a href="bui.widgets.codeedit.TCodeMark.html">TCodeMark</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TGutterGlyph">TGutterGlyph</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TLineDecorations">TLineDecorations</a></strong> = array of <a href="bui.widgets.codeedit.TLineDecoration.html">TLineDecoration</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TCodeProblems">TCodeProblems</a></strong> = array of <a href="bui.widgets.codeedit.TCodeProblem.html">TCodeProblem</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TCodeHoverFunc">TCodeHoverFunc</a></strong> = reference to function(const APos: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; out AFrom, ATo: Int): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.html#TFoldRegions">TFoldRegions</a></strong> = array of <a href="bui.widgets.codeedit.TFoldRegion.html">TFoldRegion</a>;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CodePos"></span><code>function <strong>CodePos</strong>(ALine, ACol: Int): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CodeMark"></span><code>function <strong>CodeMark</strong>(ALine, ACol, ALength: Int): <a href="bui.widgets.codeedit.TCodeMark.html">TCodeMark</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="LineDecoration"></span><code>function <strong>LineDecoration</strong>(ALine: Int; AGlyph: <a href="bui.widgets.codeedit.html#TGutterGlyph">TGutterGlyph</a>; const AColor, ABackground: TColor): <a href="bui.widgets.codeedit.TLineDecoration.html">TLineDecoration</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CodeProblem"></span><code>function <strong>CodeProblem</strong>(ALine, ACol, ALength: Int; const AColor: TColor; const AMessage: string): <a href="bui.widgets.codeedit.TCodeProblem.html">TCodeProblem</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="FoldRegion"></span><code>function <strong>FoldRegion</strong>(AStartLine, AEndLine: Int): <a href="bui.widgets.codeedit.TFoldRegion.html">TFoldRegion</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TokenColour"></span><code>function <strong>TokenColour</strong>(AKind: <a href="bui.widgets.codeedit.html#TTokenKind">TTokenKind</a>; ADark: Boolean): TColor;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTokenKind"></span><code><strong>TTokenKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="tkText">tkText</span></li>
+<li>
+<span id="tkKeyword">tkKeyword</span></li>
+<li>
+<span id="tkComment">tkComment</span></li>
+<li>
+<span id="tkString">tkString</span></li>
+<li>
+<span id="tkNumber">tkNumber</span></li>
+<li>
+<span id="tkSymbol">tkSymbol</span></li>
+<li>
+<span id="tkDirective">tkDirective</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTokenSpans"></span><code><strong>TTokenSpans</strong> = array of <a href="bui.widgets.codeedit.TTokenSpan.html">TTokenSpan</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCodeMarks"></span><code><strong>TCodeMarks</strong> = array of <a href="bui.widgets.codeedit.TCodeMark.html">TCodeMark</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TGutterGlyph"></span><code><strong>TGutterGlyph</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="ggNone">ggNone</span></li>
+<li>
+<span id="ggDot">ggDot</span></li>
+<li>
+<span id="ggArrow">ggArrow</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TLineDecorations"></span><code><strong>TLineDecorations</strong> = array of <a href="bui.widgets.codeedit.TLineDecoration.html">TLineDecoration</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCodeProblems"></span><code><strong>TCodeProblems</strong> = array of <a href="bui.widgets.codeedit.TCodeProblem.html">TCodeProblem</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCodeHoverFunc"></span><code><strong>TCodeHoverFunc</strong> = reference to function(const APos: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; out AFrom, ATo: Int): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The tooltip for the text at APos (a debugger's value of the word there) and the columns it covers on that line, AFrom to ATo. '' with a range: none yet (TWindow.RefreshTooltip shows it when it comes); '' with an empty range: none.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TFoldRegions"></span><code><strong>TFoldRegions</strong> = array of <a href="bui.widgets.codeedit.TFoldRegion.html">TFoldRegion</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.checklist: Class TCheckList</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TCheckList"></span><h1 class="cio">Class TCheckList</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.widgets.checklist.html">bui.widgets.checklist</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TCheckList = class(<a class="normal" href="bui.widgets.views.TRowView.html">TRowView</a>)</code></p>
+<h2 class="description">Description</h2>
+<div class="nodescription">No description available, ancestor TRowView description follows</div><p>
+The shared machinery of the views.</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="ancestor"><a class="normal" href="bui.toolkit.widget.TWidget.html">TWidget</a></li>
+<li class="ancestor"><a class="normal" href="bui.widgets.views.TRowView.html">TRowView</a></li>
+<li class="thisitem">TCheckList</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.widgets.checklist.TCheckList.html#Toggled">Toggled</a></strong>: TSignal&lt;Int&gt;;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#RowCount">RowCount</a></strong>(): Int; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#RowText">RowText</a></strong>(ARow: Int): string; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#PaintRow">PaintRow</a></strong>(ACanvas: ICanvas; ARow: Int; const R: TRectF; ASelected: Boolean); override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#DescribeRow">DescribeRow</a></strong>(ARow: Int; ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#RowRole">RowRole</a></strong>(): <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#RowClicked">RowClicked</a></strong>(ARow: Int; AX: Float32): Boolean; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#RowKey">RowKey</a></strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#ReleaseHandlers">ReleaseHandlers</a></strong>(); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.widgets.checklist.TCheckList.html#Create">Create</a></strong>(AParent: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#AddItem">AddItem</a></strong>(const AName, ADetail: string; AChecked: Boolean): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#Clear">Clear</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#ItemName">ItemName</a></strong>(ARow: Int): string;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#Detail">Detail</a></strong>(ARow: Int): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#IsChecked">IsChecked</a></strong>(ARow: Int): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#SetChecked">SetChecked</a></strong>(ARow: Int; AChecked: Boolean);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.checklist.TCheckList.html#SetColour">SetColour</a></strong>(ARow: Int; const AColour: TColor);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.checklist.TCheckList.html#Toggle">Toggle</a></strong>(ARow: Int): Boolean;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.checklist.TCheckList.html#CanToggle">CanToggle</a></strong>: <a href="bui.widgets.checklist.html#TToggleCheck">TToggleCheck</a> read FCanToggle write FCanToggle;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.checklist.TCheckList.html#NameWidth">NameWidth</a></strong>: Float32 read FNameWidth write FNameWidth;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Toggled"></span><code><strong>Toggled</strong>: TSignal&lt;Int&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Emitted with the row after the user toggled it.</p>
+</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowCount"></span><code>function <strong>RowCount</strong>(): Int; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowText"></span><code>function <strong>RowText</strong>(ARow: Int): string; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="PaintRow"></span><code>procedure <strong>PaintRow</strong>(ACanvas: ICanvas; ARow: Int; const R: TRectF; ASelected: Boolean); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="DescribeRow"></span><code>procedure <strong>DescribeRow</strong>(ARow: Int; ANode: <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowRole"></span><code>function <strong>RowRole</strong>(): <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowClicked"></span><code>function <strong>RowClicked</strong>(ARow: Int; AX: Float32): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="RowKey"></span><code>function <strong>RowKey</strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ReleaseHandlers"></span><code>procedure <strong>ReleaseHandlers</strong>(); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(AParent: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="AddItem"></span><code>function <strong>AddItem</strong>(const AName, ADetail: string; AChecked: Boolean): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Adds a row at the end; its index.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Clear"></span><code>procedure <strong>Clear</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ItemName"></span><code>function <strong>ItemName</strong>(ARow: Int): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Detail"></span><code>function <strong>Detail</strong>(ARow: Int): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsChecked"></span><code>function <strong>IsChecked</strong>(ARow: Int): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetChecked"></span><code>procedure <strong>SetChecked</strong>(ARow: Int; AChecked: Boolean);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Sets the box without asking CanToggle or emitting Toggled.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetColour"></span><code>procedure <strong>SetColour</strong>(ARow: Int; const AColour: TColor);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Gives the row's name a colour of its own.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Toggle"></span><code>function <strong>Toggle</strong>(ARow: Int): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+As if the user toggled the row: asks CanToggle, flips, emits Toggled; whether it toggled.</p>
+</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CanToggle"></span><code>property <strong>CanToggle</strong>: <a href="bui.widgets.checklist.html#TToggleCheck">TToggleCheck</a> read FCanToggle write FCanToggle;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="NameWidth"></span><code>property <strong>NameWidth</strong>: Float32 read FNameWidth write FNameWidth;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+How wide the name column is; 200 by default.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

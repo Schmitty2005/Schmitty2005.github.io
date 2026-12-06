@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.testing: Class TTestDriver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TTestDriver"></span><h1 class="cio">Class TTestDriver</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section">Fields</div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.toolkit.testing.html">bui.toolkit.testing</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TTestDriver = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TTestDriver</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.toolkit.testing.TTestDriver.html#Create">Create</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; APlatform: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Show">Show</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#Semantics">Semantics</a></strong>(): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#TryFind">TryFind</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#Find">Find</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#Exists">Exists</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#WidgetOf">WidgetOf</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.widget.TWidget.html">TWidget</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Click">Click</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#ClickAt">ClickAt</a></strong>(const AWindowPoint: TPointF; AClicks: Int = 1);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#ClickWith">ClickWith</a></strong>(const AWindowPoint: TPointF; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#RightClickAt">RightClickAt</a></strong>(const AWindowPoint: TPointF);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#MoveTo">MoveTo</a></strong>(const AWindowPoint: TPointF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Drag">Drag</a></strong>(const AFrom, ATo: TPointF);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Scroll">Scroll</a></strong>(const AWindowPoint: TPointF; ADY: Float32);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#Perform">Perform</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string; AAction: <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Focus">Focus</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#TypeText">TypeText</a></strong>(const AText: string);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Compose">Compose</a></strong>(const AText: string; ACaret: Int32);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#TextInputState">TextInputState</a></strong>(): <a href="bui.platform.TTextInputState.html">TTextInputState</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#LastDamageBounds">LastDamageBounds</a></strong>(): TRectI;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#LastDamageArea">LastDamageArea</a></strong>(): Int64;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#PressKey">PressKey</a></strong>(AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#PressChar">PressChar</a></strong>(const AChar: string; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#Resize">Resize</a></strong>(AWidth, AHeight: Float32);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#RunFrames">RunFrames</a></strong>(ACount: Int);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.testing.TTestDriver.html#AdvanceTime">AdvanceTime</a></strong>(AMs: Int64);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#Screenshot">Screenshot</a></strong>(): TPixelBuffer;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.testing.TTestDriver.html#MatchesGolden">MatchesGolden</a></strong>(const ADir, AName: string; out AMessage: string): Boolean;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.testing.TTestDriver.html#Window">Window</a></strong>: <a href="bui.toolkit.widget.TWindow.html">TWindow</a> read FWindow;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.testing.TTestDriver.html#Platform_">Platform_</a></strong>: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a> read FPlatform;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; APlatform: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Show"></span><code>procedure <strong>Show</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Show the window and run the first frame.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Semantics"></span><code>function <strong>Semantics</strong>(): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TryFind"></span><code>function <strong>TryFind</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The node, or nil.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Find"></span><code>function <strong>Find</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The node; raises ETestDriverError when missing.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Exists"></span><code>function <strong>Exists</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="WidgetOf"></span><code>function <strong>WidgetOf</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string): <a href="bui.toolkit.widget.TWidget.html">TWidget</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Click"></span><code>procedure <strong>Click</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Pointer input at the centre of a node, or at a window position.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ClickAt"></span><code>procedure <strong>ClickAt</strong>(const AWindowPoint: TPointF; AClicks: Int = 1);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ClickWith"></span><code>procedure <strong>ClickWith</strong>(const AWindowPoint: TPointF; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A click with modifier keys held (Ctrl, Shift...).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RightClickAt"></span><code>procedure <strong>RightClickAt</strong>(const AWindowPoint: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A press and release of the right button, which asks for a context menu.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MoveTo"></span><code>procedure <strong>MoveTo</strong>(const AWindowPoint: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Drag"></span><code>procedure <strong>Drag</strong>(const AFrom, ATo: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Scroll"></span><code>procedure <strong>Scroll</strong>(const AWindowPoint: TPointF; ADY: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Perform"></span><code>function <strong>Perform</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string; AAction: <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Perform a semantic action, as an assistive technology would.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Focus"></span><code>procedure <strong>Focus</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>; const AName: string);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TypeText"></span><code>procedure <strong>TypeText</strong>(const AText: string);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Compose"></span><code>procedure <strong>Compose</strong>(const AText: string; ACaret: Int32);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+An input method's composition (empty text ends it).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TextInputState"></span><code>function <strong>TextInputState</strong>(): <a href="bui.platform.TTextInputState.html">TTextInputState</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+What the window last told the platform about text input.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LastDamageBounds"></span><code>function <strong>LastDamageBounds</strong>(): TRectI;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The rectangles presented by the last frame (device pixels).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LastDamageArea"></span><code>function <strong>LastDamageArea</strong>(): Int64;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PressKey"></span><code>procedure <strong>PressKey</strong>(AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PressChar"></span><code>procedure <strong>PressChar</strong>(const AChar: string; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Resize"></span><code>procedure <strong>Resize</strong>(AWidth, AHeight: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RunFrames"></span><code>procedure <strong>RunFrames</strong>(ACount: Int);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Advance the virtual clock by about one display refresh per frame.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="AdvanceTime"></span><code>procedure <strong>AdvanceTime</strong>(AMs: Int64);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Screenshot"></span><code>function <strong>Screenshot</strong>(): TPixelBuffer;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MatchesGolden"></span><code>function <strong>MatchesGolden</strong>(const ADir, AName: string; out AMessage: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Window"></span><code>property <strong>Window</strong>: <a href="bui.toolkit.widget.TWindow.html">TWindow</a> read FWindow;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Platform_"></span><code>property <strong>Platform_</strong>: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a> read FPlatform;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

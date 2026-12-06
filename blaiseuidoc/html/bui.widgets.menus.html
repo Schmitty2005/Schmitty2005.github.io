@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.menus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.widgets.menus</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section">Types</div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Menus (M7): the menu model (TMenu, TMenuItem), drop-down and context menus drawn as popups (TMenuPopup), the menu bar (TMenuBar) and the combo box (TComboBox), whose list is a menu.
+
+<p>Items bind to commands (docs/widget-model-design.adoc, &quot;Commands&quot;): an item shows its command's text, shortcut, enabled and checked state, and runs the command's update closure before its menu opens. Keyboard: Up and Down move, Enter or Space activates, Right opens a submenu, Left closes it (or moves to the previous menu-bar menu), Escape closes. macOS's global menu bar is not built yet; the menu bar is drawn in the window on every platform.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.menus.TMenuItem.html"><code>TMenuItem</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.menus.TMenu.html"><code>TMenu</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.menus.TMenuPopup.html"><code>TMenuPopup</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.menus.TMenuBar.html"><code>TMenuBar</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.menus.TComboBox.html"><code>TComboBox</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.menus.html#ShowContextMenu">ShowContextMenu</a></strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AMenu: <a href="bui.widgets.menus.TMenu.html">TMenu</a>; const APoint: TPointF): <a href="bui.widgets.menus.TMenuPopup.html">TMenuPopup</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.menus.html#ShowDropDownMenu">ShowDropDownMenu</a></strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AMenu: <a href="bui.widgets.menus.TMenu.html">TMenu</a>): <a href="bui.widgets.menus.TMenuPopup.html">TMenuPopup</a>;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowContextMenu"></span><code>function <strong>ShowContextMenu</strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AMenu: <a href="bui.widgets.menus.TMenu.html">TMenu</a>; const APoint: TPointF): <a href="bui.widgets.menus.TMenuPopup.html">TMenuPopup</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Show AMenu as a context menu at APoint (local to AWidget).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowDropDownMenu"></span><code>function <strong>ShowDropDownMenu</strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AMenu: <a href="bui.widgets.menus.TMenu.html">TMenu</a>): <a href="bui.widgets.menus.TMenuPopup.html">TMenuPopup</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Show AMenu below AWidget, from its left edge: a drop-down tool button's menu.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

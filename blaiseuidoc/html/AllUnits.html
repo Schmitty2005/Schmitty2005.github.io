@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>All Units</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="allitems">All Units</h1>
+<table class="unitstable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.platform.html">bui.platform</a></td>
+<td class="itemdesc"><p>The backend contract (docs/platform-design.adoc, &quot;The backend contract&quot;).
+
+<p>A backend creates windows, presents pixel buffers and delivers input (G7). It knows nothing about widgets: the toolkit implements the sink interfaces and the backend calls them.
+
+<p>The interfaces are implemented by the headless backend (bui.platform.headless) and by each OS backend in its own module.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.platform.dbus.html">bui.platform.dbus</a></td>
+<td class="itemdesc"><p>A D-Bus client (D23): the wire protocol written in Blaise, no libdbus.
+
+<p>* Transport: Unix-domain sockets, 'unix:path=' and 'unix:abstract=' addresses, SASL EXTERNAL authentication. * Messages: little-endian marshalling of every basic type, arrays, structs, dict entries and variants (TDBusWriter, TDBusReader), the header fields, method calls, returns, errors and signals. * TDBusConnection: Hello, blocking calls that keep dispatching incoming messages while they wait, signals, and exported objects (a handler receives every incoming method call and replies). Unix fds are not passed.
+
+<p>Used by the AT-SPI bridge (bui.toolkit.atspi) and later the portals. Written to move to the Blaise stdlib later.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.platform.drives.html">bui.platform.drives</a></td>
+<td class="itemdesc"><p>The drives of a Windows computer (C:\, D:\, ...), with their kind and volume label: what the file dialog lists as the computer's contents. Elsewhere there are no drives (the file system has one root), and the list is empty.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.platform.events.html">bui.platform.events</a></td>
+<td class="itemdesc"><p>Input events delivered by a backend to the toolkit (docs/platform-design.adoc, &quot;Input events&quot;).
+
+<p>Pointer events are unified across mouse, pen and touch. Key events carry both the physical key (layout independent) and the logical key (under the current layout); text arrives separately as TTextInputEvent. Positions are logical window coordinates.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.platform.headless.html">bui.platform.headless</a></td>
+<td class="itemdesc"><p>The headless backend (docs/platform-design.adoc, &quot;Headless (M0)&quot;).
+
+<p>Windows are memory buffers with a configurable size and scale factor. Time is a virtual clock that tests advance explicitly, so timers, animations and caret blink are deterministic. Clipboard, screens and settings are in-memory fakes. Input is synthesised through the Inject* methods, which call the window's sink exactly as an OS backend would.
+
+<p>Run() processes queued work until Quit is called or nothing is left to do; tests normally drive the loop step by step with ProcessPending and AdvanceTime instead.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.platform.ibus.html">bui.platform.ibus</a></td>
+<td class="itemdesc"><p>An IBus input context over D-Bus (docs/text-design.adoc, &quot;Input methods&quot;), for backends whose display protocol has no input-method support of its own: X11 (instead of XIM).
+
+<p>IBus is reached the way its own client library finds it: $IBUS_ADDRESS, else the address file &tilde;/.config/ibus/bus/&lt;machine-id&gt;-&lt;host&gt;-&lt;display&gt; written by ibus-daemon, else the org.freedesktop.portal.IBus service on the session bus (sandboxed applications; Fcitx 5 offers it too). Setting BUI_IBUS=0 turns input methods off.
+
+<p>Keys go to IBus first (ProcessKeyEvent, a blocking call over a local socket); IBus answers with signals (CommitText, UpdatePreeditText, HidePreeditText, ForwardKeyEvent) that arrive before the reply, or later (a candidate chosen with the mouse) when the backend pumps the connection. IBus positions are in characters; the callbacks get byte offsets, as the rest of the toolkit uses. If IBus fails or stops answering, the context turns itself off and keys go straight to the application again.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.platform.ibus.testing.html">bui.platform.ibus.testing</a></td>
+<td class="itemdesc"><p>A stand-in IBus for tests: it owns org.freedesktop.IBus on a bus and answers on its own thread, because ProcessKeyEvent is a blocking call.
+
+<p>It behaves like a tiny input method. Lower-case letters build up a pre-edit; Enter commits it, converting 'nihon' to 日本 (anything else is committed as typed); BackSpace edits the pre-edit; '!' is handed back with ForwardKeyEvent; other keys, and every release, are not taken. Calls it receives are recorded in Log (read it after Stop).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.platform.keysyms.html">bui.platform.keysyms</a></td>
+<td class="itemdesc"><p>Keyboard support shared by the Wayland and X11 backends.
+
+<p>* Keysym values (X11's keysymdef.h, also used by XKB) to the toolkit's logical keys. * TXkb: libxkbcommon, loaded at run time with dlopen (D25: allowed as a platform library on Wayland until a Blaise keymap parser replaces it). Without it, a built-in US layout table keeps the backend usable. * Evdev key codes to USB HID usages for TKeyEvent.PhysicalKey.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.platform.loop.html">bui.platform.loop</a></td>
+<td class="itemdesc"><p>Event-loop building blocks shared by every backend (docs/platform-design.adoc, &quot;The event loop&quot;):
+
+<p>* TTimerQueue: timers in a binary min-heap keyed by deadline, with ties broken by creation order so firing order is deterministic; * TInvokeQueue: the InvokeLater queue, safe to push from any thread; * MonotonicNowNs: the OS monotonic clock.
+
+<p>A backend's loop computes its wait timeout from TTimerQueue.NextDeadline, waits on its display connection and wake channel, dispatches platform events, then calls RunDue and Drain.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.platform.posix.html">bui.platform.posix</a></td>
+<td class="itemdesc"><p>POSIX system calls for the Wayland and X11 backends: Unix-domain sockets, file-descriptor passing (SCM_RIGHTS), poll, eventfd and shared memory. Only libc is used (the dependency policy's &quot;system interfaces&quot;).
+
+<p>Structure layouts differ between Linux and FreeBSD (msghdr, cmsghdr, sockaddr_un); both are encoded here. Linux x86-64 is tested; the FreeBSD layouts follow its headers and are untested.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.text.cff.html">bui.text.cff</a></td>
+<td class="itemdesc"><p>CFF outlines (docs/text-design.adoc, &quot;Fonts&quot;): the 'CFF ' table of OpenType fonts with PostScript outlines.
+
+<p>Reads the header, the Top DICT, global and local subroutines, CID-keyed fonts (FDArray and FDSelect formats 0 and 3) and interprets Type 2 charstrings: all path operators including the flex family, hints (counted and skipped; rendering is unhinted, D5), subroutine calls and the width prefix. CFF2 (variable fonts) is not supported.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.text.defaultfonts.html">bui.text.defaultfonts</a></td>
+<td class="itemdesc"><p>The embedded default fonts (D21, D27): Noto Sans Regular and Bold, and Noto Sans Mono Regular, compiled into the executable with the EMBED directive so an application needs no font files. Licence: SIL OFL 1.1 (fonts/OFL.txt). The fonts live beside this unit, inside the module, so an installed copy of its sources still finds them.
+
+<p>Italic and bold italic are in fonts/ too and can be loaded from there or embedded by an application; they are not embedded by default to keep executables smaller.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.text.font.html">bui.text.font</a></td>
+<td class="itemdesc"><p>OpenType font parsing (docs/text-design.adoc, &quot;Font tables&quot;).
+
+<p>TFontFace reads a TrueType-outline font (sfnt version 0x00010000 or 'true'): head, hhea, maxp, hmtx, loca, glyf (simple and composite glyphs), cmap (formats 4 and 12), OS/2 and name, plus pair kerning from GPOS (PairPos formats 1 and 2, including extension lookups) or the legacy kern table. Every read is bounds-checked: a malformed font raises EFontError or yields an empty glyph, never an out-of-bounds read.
+
+<p>Glyph outlines are returned as TPath in font units with y pointing down (the toolkit's convention), so that a glyph is drawn by scaling with size / unitsPerEm. Fonts are rendered unhinted (D5).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.text.layout.html">bui.text.layout</a></td>
+<td class="itemdesc"><p>Fonts at a size, single-line text layout and text drawing (docs/text-design.adoc, &quot;Text layout&quot;).
+
+<p>TFont is a face at a size in logical units. TTextLine shapes one line of text and answers the questions widgets ask: its width and height, where the caret goes for a byte offset, and which offset a point hits. It draws itself through ICanvas by filling the glyph outlines of the whole line as one path, so the same text renders identically on every platform and at every scale (glyphs are rasterised by the toolkit's own rasteriser, unhinted).
+
+<p>A glyph atlas that caches rasterised masks is a later optimisation behind this interface.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.text.otlayout.html">bui.text.otlayout</a></td>
+<td class="itemdesc"><p>OpenType layout basics (docs/text-design.adoc, &quot;Shaping&quot;).
+
+<p>GSUB: single (1), multiple (2), ligature (4) and chaining context (6, format 3) substitutions, through extension lookups (7), for the features ccmp, locl-free defaults, rlig and liga. GPOS: mark-to-base (4), mark-to-ligature (5, last component) and mark-to-mark (6) attachment, through extension lookups (9), for the features mark and mkmk. Pair kerning stays in bui.text.font.
+
+<p>Lookup flags honour IgnoreBaseGlyphs, IgnoreLigatures, IgnoreMarks and the mark attachment type from GDEF; mark filtering sets are ignored. Features are taken from every script (no script or language selection yet), and lookups run in lookup-list order as OpenType requires. Complex scripts (Arabic joining, Indic reordering) need the HarfBuzz plug-in (D20).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.text.paragraph.html">bui.text.paragraph</a></td>
+<td class="itemdesc"><p>Multi-line paragraph layout (docs/text-design.adoc, &quot;Layout&quot;).
+
+<p>TParagraphLayout takes a string (hard breaks at line separators), a font, an optional wrap width, an alignment and a base direction, and produces positioned lines:
+
+<p>* hard paragraphs are split at mandatory breaks; each is resolved with the bidirectional algorithm (bui.core.bidi); * code points take the first face (the font's, then the registered fallback faces) that has a glyph for them; runs of one paragraph, one level and one face are shaped together; odd levels shape mirrored characters (BidiMirroring); * lines are wrapped greedily at UAX #14 opportunities, falling back to grapheme boundaries for a word wider than the line; trailing white space hangs and is not measured; * each line is reordered visually (L1, L2) and aligned.
+
+<p>Carets, hit tests and selection rectangles work in byte offsets at grapheme boundaries. A caret's x is the leading edge of the grapheme at its offset (the left edge for left-to-right text, the right edge for right-to-left text).</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.text.shaping.html">bui.text.shaping</a></td>
+<td class="itemdesc"><p>Shaping (docs/text-design.adoc, D6).
+
+<p>ITextShaper turns a run of text in one font into positioned glyphs. The built-in TBasicShaper maps code points through cmap, uses horizontal advances and applies GPOS pair kerning: enough for Latin, Greek, Cyrillic and CJK. Complex scripts use an optional plug-in shaper (D20).
+
+<p>Glyph positions are in font units, so a run can be drawn at any size; TGlyphRun.Clusters maps each glyph back to the byte offset of its text.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.text.utf8.html">bui.text.utf8</a></td>
+<td class="itemdesc"><p>UTF-8 helpers. Text positions in the toolkit are 0-based byte offsets into Blaise's UTF-8 strings. Malformed sequences decode as U+FFFD one byte at a time, so iteration always makes progress.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.toolkit.atspi.html">bui.toolkit.atspi</a></td>
+<td class="itemdesc"><p>The AT-SPI2 bridge (docs/accessibility-design.adoc, &quot;Platform bridges&quot;): exposes the semantic trees of an application's windows to Orca and other assistive technology on Linux and FreeBSD, over D-Bus.
+
+<p>* Bus: the accessibility bus address comes from org.a11y.Bus.GetAddress on the session bus; BUI_ATSPI_BUS_ADDRESS overrides it (tests use a private bus). The application embeds itself in the registry (org.a11y.atspi.Socket.Embed); without a registry (no at-spi2-core) it still answers queries. * Objects: /org/a11y/atspi/accessible/root is the application; each semantic node gets a path from a stable key (its widget, or for virtual nodes its parent and position), kept while the node exists. * Interfaces: Accessible, Application, Component (window coordinates), Action (the node's semantic actions), Value (numeric values) and Text (whole text, caret not yet) plus org.freedesktop.DBus.Properties. * Events: focus changes are announced as Object:StateChanged:focused and Focus:Focus; name and value changes as Object:PropertyChange. * The bridge is polled from a 50 ms timer on the toolkit's loop (Pump), so it works with every backend.
+
+<p>Not yet: Selection, Table, EditableText, relation sets, and screen coordinates (Wayland does not reveal window positions).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.toolkit.command.html">bui.toolkit.command</a></td>
+<td class="itemdesc"><p>Commands and shortcuts (docs/widget-model-design.adoc, &quot;Commands&quot;).
+
+<p>TCommand carries over fpGUI's command pattern: text, shortcut, enabled and checked state, a Triggered signal, and an optional Update closure that recomputes the state (OnUpdate) before menus open and on idle. Buttons, menu items and toolbar items bind to a command and follow its state.
+
+<p>A shortcut names a logical key and modifiers. 'Primary' is Command on macOS and Control elsewhere, so one declaration suits every platform.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.toolkit.gpu.html">bui.toolkit.gpu</a></td>
+<td class="itemdesc"><p>GPU renderers that draw into the platform's pixel surface (docs/rendering-design.adoc, D36, D37).
+
+<p>TSurfaceGpuRenderer executes a window's GPU frames into the surface the backend already presents, then presents it as the software renderer does. Any executor works: the reference executor, or Metal reading the pixels back. It lets the widget goldens, which run on the headless backend, be checked through the GPU path:
+
+<p>BUI_RENDERER=reference pasbuild test -m bui-widgets
+
+<p>On-screen GPU renderers (bui.toolkit.metal) present through the backend's own layer instead.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.toolkit.layouts.html">bui.toolkit.layouts</a></td>
+<td class="itemdesc"><p>Layout containers on the measure/arrange protocol (docs/layout-design.adoc, &quot;Layout containers&quot;):
+
+<p>* THBox / TVBox: a row or column with spacing, padding, per-child stretch and cross-axis alignment; * TGrid: rows and columns sized Auto, Fixed or Star, with spans; * TStack: children overlap, each aligned in the whole area (the TWidget default, named for clarity).</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.toolkit.tasks.html">bui.toolkit.tasks</a></td>
+<td class="itemdesc"><p>Background work (docs/platform-design.adoc, &quot;Background work&quot;).
+
+<p>TBackgroundTask&lt;T&gt; carries over fpGUI's TfpgAsyncTask, and does what Swing calls a SwingWorker: AWork runs on a thread of its own, and everything it reports reaches the UI thread through IPlatform.InvokeLater, as signals:
+
+<p>Task := TBackgroundTask&lt;string&gt;.Run(App.Platform, function(ACtx: TTaskContext): string begin ACtx.Report('Downloading…', 0, 10); // worker thread Result := Fetch(Url); // checks ACtx.Cancelled() end); Task.Progress.Connect(...); // UI thread Task.Succeeded.Connect(...); // UI thread, with the result Task.Failed.Connect(...); // UI thread, with the error Task.Finished.Connect(...); // UI thread, either way
+
+<p>Connecting right after Run is safe: nothing is delivered before the UI thread returns to its event loop.
+
+<p>Rules for the work: touch no widget, and share nothing it changes with the UI thread; hand it its own copies of what it needs, and send back new values. Reference counting is atomic, so objects and strings may cross threads; changing one from both sides is not safe.
+
+<p>Progress reported faster than the UI thread drains it is merged: the UI sees the latest report, never a backlog. An exception escaping the work arrives as a TTaskError (its class name and message), since the exception object itself belongs to the worker's thread.
+
+<p>The task keeps itself, and its thread, alive until Finished has been delivered, so a caller need not hold it. The thread is released on the UI thread after it has finished, so releasing it never waits.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.toolkit.testing.html">bui.toolkit.testing</a></td>
+<td class="itemdesc"><p>The headless test driver (docs/testing-design.adoc, &quot;The headless test driver&quot;).
+
+<p>Tests find widgets by role and accessible name through the semantic tree, as a screen reader would, and operate them with synthetic input delivered through the same sink a real backend calls, on the headless backend's virtual clock:
+
+<p>D.Find(srTextField, 'Your name') ... D.Click(srButton, 'Greet'); D.TypeText('Graeme'); D.RunFrames(1); AssertTrue(D.Exists(srLabel, 'Hello, Graeme'));</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.toolkit.theme.html">bui.toolkit.theme</a></td>
+<td class="itemdesc"><p>Theming (docs/widget-model-design.adoc, D12).
+
+<p>A theme is data: colour roles, metrics and text styles, each with light and dark values, plus overrides per style class ('primary', 'danger', 'flat'). Widgets ask by role and state; they never hard-code colours. Painters for standard parts (button face, focus ring, check mark) live here too, so a new look is a new set of tokens, or a few new painters, not a subclass per widget.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.toolkit.theme.highcontrast.html">bui.toolkit.theme.highcontrast</a></td>
+<td class="itemdesc"><p>The high-contrast look (docs/widget-model-design.adoc, &quot;High contrast&quot;).
+
+<p>Black on white, or white on black when Dark is set. Text, borders and text on the accent meet WCAG AAA (7:1) in both appearances. It overrides the painters whose default look relies on soft shadows, faint fills or translucent colours; the others are inherited. Control sizes are the default theme's, so a window lays out the same in either theme.
+
+<p>Select it with SetCurrentTheme(THighContrastTheme.Create()).</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.toolkit.types.html">bui.toolkit.types</a></td>
+<td class="itemdesc"><p>Value types shared by the toolkit: layout constraints and parameters (docs/layout-design.adoc, D13) and the semantic node every widget fills in (docs/accessibility-design.adoc, D14).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.toolkit.widget.html">bui.toolkit.widget</a></td>
+<td class="itemdesc"><p>The widget tree, windows and the application (docs/widget-model-design.adoc, docs/layout-design.adoc).
+
+<p>Ownership (D10): a parent holds its children strongly; Parent and every sideways reference (focus, capture, hover) is [Weak]. Creating a widget with a parent inserts it into the tree; removing it releases it.
+
+<p>Layout (D13): Measure (constraints in, desired size out, cached) and Arrange (final bounds in parent coordinates). Arrange snaps edges to device pixels in window coordinates, so adjacent widgets share exact pixel edges at any scale.
+
+<p>Events arrive from the backend through TWindow (the IPlatformWindowSink). Pointer events go to the captured widget or the hit-tested one and bubble to ancestors until handled; keys go through the shortcut map, then to the focused widget, bubbling the same way.
+
+<p>Painting happens only in Frame: layout if needed, then the damaged region is repainted with the software renderer and presented.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.basic.html">bui.widgets.basic</a></td>
+<td class="itemdesc"><p>The first standard widgets (M4): TLabel, TButton and TCheckBox.
+
+<p>Every colour, metric and font comes from the theme; every widget describes itself to the semantic tree and performs semantic actions, so screen readers and the test driver operate it the same way.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.cardlist.html">bui.widgets.cardlist</a></td>
+<td class="itemdesc"><p>TCardList: a list of cards, each with a picture, a title in the strong font and a line of detail below it (a catalogue of projects or packs).
+
+<p>Rows are fixed-height and virtualised like every TRowView, so a list of a few thousand cards stays cheap. A card may have no picture yet: a placeholder showing the title's first letter is drawn until SetImage gives one, which lets the owner fetch pictures in the background and hand them over as they arrive (SetImage repaints). Titles and details that do not fit are cut short with an ellipsis.
+
+<p>The list stores plain strings; the owner keeps what a row stands for and finds it again by Key (any text, such as an id).</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.checklist.html">bui.widgets.checklist</a></td>
+<td class="itemdesc"><p>TCheckList: rows each with a check box, a name and a line of detail beside it (the optional mods of a pack, the files to export).
+
+<p>A click on a row's box, Space, Enter or a double click toggles the row, as long as CanToggle (when set) agrees; the owner can use it to ask &quot;are you sure?&quot; first, and Toggled tells it afterwards. A name may have a colour of its own. Rows are fixed-height and virtualised like every TRowView.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.codeedit.html">bui.widgets.codeedit</a></td>
+<td class="itemdesc"><p>TCodeEditor (M7): a line-virtualised source editor with a line-number gutter and syntax-highlighting hooks.
+
+<p>The text is a list of lines; only the visible lines are shaped (one TTextLine each, cached until the line changes) and painted, so large files stay cheap. Highlighting goes through IHighlighter, which turns a line and the state left by the previous line (for multi-line comments) into coloured spans; TPascalHighlighter is included. Positions are (line, byte offset) pairs on grapheme boundaries. Lines are laid out left to right without bidi reordering or wrapping, as code editors usually do.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.containers.html">bui.widgets.containers</a></td>
+<td class="itemdesc"><p>Structural widgets (M7): TToolBar with TToolButton, TTabControl and TSplitter.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.controls.html">bui.widgets.controls</a></td>
+<td class="itemdesc"><p>Value controls and simple containers (M7): TRadioButton, TToggleButton, TSlider, TProgressBar, TSpinEdit, TGroupBox, TSeparator and TStatusBar.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.dialogs.html">bui.widgets.dialogs</a></td>
+<td class="itemdesc"><p>Dialogs (M7): message, input, file, colour and font dialogs.
+
+<p>A dialog is a modal popup inside its window (D28) and reports its result through a callback, so no nested event loop is needed; the experimental fibre-based ExecModal (D26) can wrap these later. Enter activates the default button and Escape cancels. The file dialog is toolkit-drawn (the platforms' native file choosers, through the XDG portal and NSOpenPanel, are a later option).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.edit.html">bui.widgets.edit</a></td>
+<td class="itemdesc"><p>Text editing widgets: TEdit (one line) and TMemo (several lines, with word wrap and vertical scrolling).
+
+<p>Both build on TTextEditor, which lays its text out with TParagraphLayout (bui.text.paragraph), so editing is bidi-aware and moves by grapheme cluster. Text positions are 0-based byte offsets on grapheme boundaries. Arrow keys move logically (in storage order), as the platforms' native fields do by default.
+
+<p>Supported: caret movement by grapheme, word, line and document; selection with Shift and the mouse (double-click selects a word, triple-click everything); cut, copy and paste through the platform clipboard; undo and redo (Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y; Cmd on macOS) with typing coalesced into one step; scrolling to keep the caret visible; a blinking caret driven by the platform timer (the headless virtual clock in tests); a placeholder; read-only mode; input-method compositions, shown underlined at the caret until committed, with the caret rectangle passed to the platform for the candidate window.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.fileicons.html">bui.widgets.fileicons</a></td>
+<td class="itemdesc"><p>Stock icons for file choosers and file lists, built in code as HVIF so the toolkit carries no icon files: vectors at every size, identical on every platform.
+
+<p>The item icons (folder, file, computer, home folder) are drawn in their own colours. The action icons (back, forward, up, home, new folder, icon view, detail view) are black shapes meant to be tinted with the text colour (TToolButton.TintIcon), so they follow the theme and show their disabled state.
+
+<p>Each function builds its icon once and returns the same object after.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.iconview.html">bui.widgets.iconview</a></td>
+<td class="itemdesc"><p>An icon grid: tiles of an icon above its name, flowing left to right and wrapping to the view's width, in groups under headers that collapse and expand, as a launcher's instance view or a file manager's icon mode.
+
+<p>Like the row views it creates no widget per item: it lays out the tiles, paints only those on screen, scrolls (wheel, keyboard, scroll bar drag), keeps one selection across all groups, moves it with the arrow keys through the grid as it is shown (up and down by column, across groups), and reports the tiles on screen as virtual semantic nodes.
+
+<p>Items carry an HVIF icon or a raster image (or neither), a name drawn on up to two lines, an optional tooltip, and Data for the application. A group with an empty title has no header and cannot collapse. After changing items or groups, call ItemsChanged.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.imageview.html">bui.widgets.imageview</a></td>
+<td class="itemdesc"><p>TImageView: a picture in a box.
+
+<p>The picture is a TImage, drawn centred in the widget's box and scaled up or down to fit it (keeping its shape) or stretched over the whole box. Smooth (the default) filters the scaling; switch it off for pixel art, which then stays crisp when it is enlarged. The natural size is the image's logical size, so a box is set with Layout.MinSize or MaxSize.
+
+<p>Clicked is emitted when the primary button is pressed and released over the view: a thumbnail that opens its picture at full size.
+
+<p>A vector icon (THvifIcon) can be shown instead of an image: it is drawn in the largest square that fits the box, centred, and has no natural size of its own beyond 32 by 32.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.linkbutton.html">bui.widgets.linkbutton</a></td>
+<td class="itemdesc"><p>TLinkButton: a button that looks like a link, text in the link colour with no frame, underlined while the pointer is over it or the keyboard has focused it. It behaves as any button: Clicked, Command, Enabled, the keyboard. For a notice in a status bar (&quot;Version 1.2 is available&quot;) or a line of text that opens something.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.media.html">bui.widgets.media</a></td>
+<td class="itemdesc"><p>Media widgets (M10, docs/rendering-design.adoc, &quot;External images and video&quot;): TVideoView shows frames from an external source without copying them into the toolkit, and TTimelineView draws an editing timeline (tracks, clips, a ruler and a playhead) that repaints only what moves.
+
+<p>A frame source owns its pixel buffers and signals FrameReady; the view wraps the current buffer in a TImage (no copy) and invalidates only the picture rectangle. At 1:1 scale on whole pixels the software canvas copies the frame rows directly (TSoftwareCanvas.BlitImage).</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.menus.html">bui.widgets.menus</a></td>
+<td class="itemdesc"><p>Menus (M7): the menu model (TMenu, TMenuItem), drop-down and context menus drawn as popups (TMenuPopup), the menu bar (TMenuBar) and the combo box (TComboBox), whose list is a menu.
+
+<p>Items bind to commands (docs/widget-model-design.adoc, &quot;Commands&quot;): an item shows its command's text, shortcut, enabled and checked state, and runs the command's update closure before its menu opens. Keyboard: Up and Down move, Enter or Space activates, Right opens a submenu, Left closes it (or moves to the previous menu-bar menu), Escape closes. macOS's global menu bar is not built yet; the menu bar is drawn in the window on every platform.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.places.html">bui.widgets.places</a></td>
+<td class="itemdesc"><p>Places: the folders a file dialog lists on its left as shortcuts.
+
+<p>TPlaces is an ordered list of folders, each with the name it is shown under (the folder's own name unless one is given; the root is &quot;Computer&quot;). Changed is emitted after every change; with FileName set, every change is also written to that file at once.
+
+<p>The file is plain UTF-8 text, one place per line: the path, then a tab and the name when the name is not the folder's own. Lines that are empty or start with '#' are skipped.
+
+<p>SharedPlaces is the list every file dialog of every BlaiseUI application uses by default: it is read from DefaultPlacesFileName, a per-user file ($XDG_CONFIG_HOME/blaiseui/places, or &tilde;/.config/blaiseui/places; on macOS &tilde;/Library/Application Support/BlaiseUI/places; on Windows %APPDATA%\BlaiseUI\places), and starts as the computer and the home folder when there is no file yet. An application that keeps its own list passes it to SetSharedPlaces, or to a dialog's Places property.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.richtext.html">bui.widgets.richtext</a></td>
+<td class="itemdesc"><p>TRichTextView: read-only text from a small subset of HTML, wrapped to the width it is given.
+
+<p>The subset is what a release note or a short article needs: paragraphs (p, br), headings (h1 to h6), bulleted and numbered lists (ul, ol, li, nested), block quotes, preformatted text (pre), strong and bold text, code, and links (a with an href). Emphasis (em, i) is read but drawn as plain text: the toolkit has no italic face. Every other tag is ignored and its text kept; the entities &amp;lt; &amp;gt; &amp;amp; &amp;quot; &amp;apos; &amp;nbsp; and numeric ones are decoded.
+
+<p>The view's height follows its width, so it belongs in a scroll area. A click on a link emits LinkClicked with the address; the address shows as the link's tooltip.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.scrollarea.html">bui.widgets.scrollarea</a></td>
+<td class="itemdesc"><p>TScrollArea (docs/layout-design.adoc, &quot;Scrolling&quot;).
+
+<p>The content widget is measured unbounded along the scrollable axes and with the viewport's size on the others, then arranged at its full size and offset by the scroll position; the area clips it. Wheel and keyboard (PageUp/PageDown/Home/End) scroll; overlay scroll bars show the position and can be dragged. Views with very large content (lists, the code editor) scroll themselves instead.</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="bui.widgets.sidebar.html">bui.widgets.sidebar</a></td>
+<td class="itemdesc"><p>A side bar: a short list of categories, each with an icon, one of them chosen, as a settings window has on its left. Pair it with a TTabControl whose tabs are hidden (TabsVisible) to show the chosen category's page.
+
+<p>By default an icon is drawn at 20 x 20 in the colour of the row's text, whatever its own colours are, so one monochrome icon serves the plain, the selected and the dark rows alike; TintIcons off draws icons in their own colours (a file dialog's places).
+
+<p>A side bar can also be a list the user arranges, as a file dialog's shortcuts are: Reorderable lets an item be dragged to another place (Moved says so), AcceptDropKind takes drags of that kind from elsewhere in the window (Dropped offers them with the place they were dropped at; the owner adds the item), and a right click asks for a context menu (ContextRequested) without changing the chosen item.</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="bui.widgets.views.html">bui.widgets.views</a></td>
+<td class="itemdesc"><p>Model/view (docs/widget-model-design.adoc, &quot;Model/view&quot;): models, a shared selection model, and the virtualised TListView, TTreeView and TTableView.
+
+<p>Views create no widget per item: TRowView lays out fixed-height rows, paints only the visible ones, scrolls (wheel, keyboard, scroll bar drag), selects (click, Shift and Ctrl/Cmd click, keyboard) and reports visible rows as virtual semantic nodes. Models signal changes with TModelChange; views reset their caches on any change.
+
+<p>Lists and tables use model interfaces (IListModel, ITableModel); trees use a concrete item tree (TTreeItem), which covers the common cases with less ceremony. Sorting is a view-side row order (TTableView sorts by a column when its header is clicked); proxy models come later.</p></td>
+</tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

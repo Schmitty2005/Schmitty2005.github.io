@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform.headless: Class THeadlessWindow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="THeadlessWindow"></span><h1 class="cio">Class THeadlessWindow</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section">Fields</div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.platform.headless.html">bui.platform.headless</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type THeadlessWindow = class(<a class="normal" href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>)</code></p>
+<h2 class="description">Description</h2>
+<div class="nodescription">No description available, ancestor IPlatformWindow description follows</div><span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">IInterface</li>
+<li class="ancestor"><a class="normal" href="bui.platform.IPlatformWindow.html">IPlatformWindow</a></li>
+<li class="thisitem">THeadlessWindow</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.platform.headless.THeadlessWindow.html#Create">Create</a></strong>(APlatform: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a>; const AOptions: <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetSink">SetSink</a></strong>(ASink: <a href="bui.platform.IPlatformWindowSink.html">IPlatformWindowSink</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#Show">Show</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#Hide">Hide</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#IsVisible">IsVisible</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetTitle">SetTitle</a></strong>(const ATitle: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#Title">Title</a></strong>(): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetSize">SetSize</a></strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#Size">Size</a></strong>(): TSizeF;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetPosition">SetPosition</a></strong>(const APos: TPointF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#Position">Position</a></strong>(): TPointF;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#State">State</a></strong>(): <a href="bui.platform.html#TWindowState">TWindowState</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetState">SetState</a></strong>(AState: <a href="bui.platform.html#TWindowState">TWindowState</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetMinMaxSize">SetMinMaxSize</a></strong>(const AMin, AMax: TSizeF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#ScaleFactor">ScaleFactor</a></strong>(): Float32;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#RequestFrame">RequestFrame</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#AcquireSurface">AcquireSurface</a></strong>(): <a href="bui.platform.IPlatformSurface.html">IPlatformSurface</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#Present">Present</a></strong>(ASurface: <a href="bui.platform.IPlatformSurface.html">IPlatformSurface</a>; const ADamage: array of TRectI);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetCursor">SetCursor</a></strong>(ACursor: <a href="bui.platform.IPlatformCursor.html">IPlatformCursor</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#BeginMove">BeginMove</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#BeginResize">BeginResize</a></strong>(AEdge: <a href="bui.platform.html#TWindowEdge">TWindowEdge</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetTextInputState">SetTextInputState</a></strong>(const AState: <a href="bui.platform.TTextInputState.html">TTextInputState</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#SetModalParent">SetModalParent</a></strong>(AParent: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#NativeHandle">NativeHandle</a></strong>(): Pointer;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#Close">Close</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectPointer">InjectPointer</a></strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectMouseDown">InjectMouseDown</a></strong>(const APos: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectMouseUp">InjectMouseUp</a></strong>(const APos: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectMouseMove">InjectMouseMove</a></strong>(const APos: TPointF);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectWheel">InjectWheel</a></strong>(const APos, ADelta: TPointF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectKey">InjectKey</a></strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectText">InjectText</a></strong>(const AText: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectComposition">InjectComposition</a></strong>(const AText: string; ACaret: Int32);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectResize">InjectResize</a></strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectScale">InjectScale</a></strong>(AScale: Float32);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectFocus">InjectFocus</a></strong>(AFocused: Boolean);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.headless.THeadlessWindow.html#InjectCloseRequest">InjectCloseRequest</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#RunFrame">RunFrame</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#PresentedImage">PresentedImage</a></strong>(): TPixelBuffer;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#PresentCount">PresentCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#LastDamageCount">LastDamageCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.headless.THeadlessWindow.html#LastDamage">LastDamage</a></strong>(AIndex: Int): TRectI;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.platform.headless.THeadlessWindow.html#FrameRequested">FrameRequested</a></strong>: Boolean read FFrameRequested;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.platform.headless.THeadlessWindow.html#CursorShape">CursorShape</a></strong>: <a href="bui.platform.html#TCursorShape">TCursorShape</a> read FCursorShape;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.platform.headless.THeadlessWindow.html#TextInputState">TextInputState</a></strong>: <a href="bui.platform.TTextInputState.html">TTextInputState</a> read FTextInput;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.platform.headless.THeadlessWindow.html#Closed">Closed</a></strong>: Boolean read FClosed;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.platform.headless.THeadlessWindow.html#WindowState">WindowState</a></strong>: <a href="bui.platform.html#TWindowState">TWindowState</a> read FState;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(APlatform: <a href="bui.platform.headless.THeadlessPlatform.html">THeadlessPlatform</a>; const AOptions: <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetSink"></span><code>procedure <strong>SetSink</strong>(ASink: <a href="bui.platform.IPlatformWindowSink.html">IPlatformWindowSink</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+IPlatformWindow</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Show"></span><code>procedure <strong>Show</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Hide"></span><code>procedure <strong>Hide</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsVisible"></span><code>function <strong>IsVisible</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetTitle"></span><code>procedure <strong>SetTitle</strong>(const ATitle: string);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Title"></span><code>function <strong>Title</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetSize"></span><code>procedure <strong>SetSize</strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Size"></span><code>function <strong>Size</strong>(): TSizeF;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetPosition"></span><code>procedure <strong>SetPosition</strong>(const APos: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Position"></span><code>function <strong>Position</strong>(): TPointF;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="State"></span><code>function <strong>State</strong>(): <a href="bui.platform.html#TWindowState">TWindowState</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetState"></span><code>procedure <strong>SetState</strong>(AState: <a href="bui.platform.html#TWindowState">TWindowState</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetMinMaxSize"></span><code>procedure <strong>SetMinMaxSize</strong>(const AMin, AMax: TSizeF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ScaleFactor"></span><code>function <strong>ScaleFactor</strong>(): Float32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RequestFrame"></span><code>procedure <strong>RequestFrame</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="AcquireSurface"></span><code>function <strong>AcquireSurface</strong>(): <a href="bui.platform.IPlatformSurface.html">IPlatformSurface</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Present"></span><code>procedure <strong>Present</strong>(ASurface: <a href="bui.platform.IPlatformSurface.html">IPlatformSurface</a>; const ADamage: array of TRectI);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetCursor"></span><code>procedure <strong>SetCursor</strong>(ACursor: <a href="bui.platform.IPlatformCursor.html">IPlatformCursor</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BeginMove"></span><code>procedure <strong>BeginMove</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BeginResize"></span><code>procedure <strong>BeginResize</strong>(AEdge: <a href="bui.platform.html#TWindowEdge">TWindowEdge</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetTextInputState"></span><code>procedure <strong>SetTextInputState</strong>(const AState: <a href="bui.platform.TTextInputState.html">TTextInputState</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetModalParent"></span><code>procedure <strong>SetModalParent</strong>(AParent: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="NativeHandle"></span><code>function <strong>NativeHandle</strong>(): Pointer;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Close"></span><code>procedure <strong>Close</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectPointer"></span><code>procedure <strong>InjectPointer</strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Test driver hooks: synthesise what an OS would deliver.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectMouseDown"></span><code>procedure <strong>InjectMouseDown</strong>(const APos: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectMouseUp"></span><code>procedure <strong>InjectMouseUp</strong>(const APos: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectMouseMove"></span><code>procedure <strong>InjectMouseMove</strong>(const APos: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectWheel"></span><code>procedure <strong>InjectWheel</strong>(const APos, ADelta: TPointF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectKey"></span><code>procedure <strong>InjectKey</strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectText"></span><code>procedure <strong>InjectText</strong>(const AText: string);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectComposition"></span><code>procedure <strong>InjectComposition</strong>(const AText: string; ACaret: Int32);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+An input method's composition text with its caret (byte offset).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectResize"></span><code>procedure <strong>InjectResize</strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectScale"></span><code>procedure <strong>InjectScale</strong>(AScale: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectFocus"></span><code>procedure <strong>InjectFocus</strong>(AFocused: Boolean);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InjectCloseRequest"></span><code>procedure <strong>InjectCloseRequest</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RunFrame"></span><code>function <strong>RunFrame</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Deliver a Frame callback if one was requested; returns whether it did.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PresentedImage"></span><code>function <strong>PresentedImage</strong>(): TPixelBuffer;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The most recently presented image (device pixels), or nil.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PresentCount"></span><code>function <strong>PresentCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LastDamageCount"></span><code>function <strong>LastDamageCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LastDamage"></span><code>function <strong>LastDamage</strong>(AIndex: Int): TRectI;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FrameRequested"></span><code>property <strong>FrameRequested</strong>: Boolean read FFrameRequested;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CursorShape"></span><code>property <strong>CursorShape</strong>: <a href="bui.platform.html#TCursorShape">TCursorShape</a> read FCursorShape;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TextInputState"></span><code>property <strong>TextInputState</strong>: <a href="bui.platform.TTextInputState.html">TTextInputState</a> read FTextInput;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Closed"></span><code>property <strong>Closed</strong>: Boolean read FClosed;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="WindowState"></span><code>property <strong>WindowState</strong>: <a href="bui.platform.html#TWindowState">TWindowState</a> read FState;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

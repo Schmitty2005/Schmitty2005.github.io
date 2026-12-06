@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform.ibus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.platform.ibus</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constants</a></div><div class="one_section"><a class="section" href="#PasDoc-Variables">Variables</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+An IBus input context over D-Bus (docs/text-design.adoc, &quot;Input methods&quot;), for backends whose display protocol has no input-method support of its own: X11 (instead of XIM).
+
+<p>IBus is reached the way its own client library finds it: $IBUS_ADDRESS, else the address file &tilde;/.config/ibus/bus/&lt;machine-id&gt;-&lt;host&gt;-&lt;display&gt; written by ibus-daemon, else the org.freedesktop.portal.IBus service on the session bus (sandboxed applications; Fcitx 5 offers it too). Setting BUI_IBUS=0 turns input methods off.
+
+<p>Keys go to IBus first (ProcessKeyEvent, a blocking call over a local socket); IBus answers with signals (CommitText, UpdatePreeditText, HidePreeditText, ForwardKeyEvent) that arrive before the reply, or later (a candidate chosen with the mouse) when the backend pumps the connection. IBus positions are in characters; the callbacks get byte offsets, as the rest of the toolkit uses. If IBus fails or stops answering, the context turns itself off and keys go straight to the application again.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.ibus.TIBusInputContext.html"><code>TIBusInputContext</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.ibus.html#ConnectIBus">ConnectIBus</a></strong>(const AClientName: string): <a href="bui.platform.ibus.TIBusInputContext.html">TIBusInputContext</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.ibus.html#IBusAddressFileName">IBusAddressFileName</a></strong>(const AMachineId, ADisplay: string): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.ibus.html#IBusAddressFromFile">IBusAddressFromFile</a></strong>(const AContents: string): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.ibus.html#Utf8ByteOffset">Utf8ByteOffset</a></strong>(const S: string; ACharIndex: Int): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.ibus.html#WriteIBusText">WriteIBusText</a></strong>(W: <a href="bui.platform.dbus.TDBusWriter.html">TDBusWriter</a>; const AText: string);</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#TIBusCommitProc">TIBusCommitProc</a></strong> = reference to procedure(const AText: string);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#TIBusPreeditProc">TIBusPreeditProc</a></strong> = reference to procedure(const AText: string; ACaret: Int32; AVisible: Boolean);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#TIBusForwardKeyProc">TIBusForwardKeyProc</a></strong> = reference to procedure(AKeySym, AKeycode, AState: UInt32);</code></td>
+</tr>
+</table>
+<span id="PasDoc-Constants"></span><h3 class="summary">Constants</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#IBusCapPreeditText">IBusCapPreeditText</a></strong> = 1;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#IBusCapFocus">IBusCapFocus</a></strong> = 8;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#IBusReleaseMask">IBusReleaseMask</a></strong> = 1 shl 30;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Variables"></span><h3 class="summary">Variables</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.ibus.html#IBusAddressOverride">IBusAddressOverride</a></strong>: string;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ConnectIBus"></span><code>function <strong>ConnectIBus</strong>(const AClientName: string): <a href="bui.platform.ibus.TIBusInputContext.html">TIBusInputContext</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Finds IBus as its own client library does and creates an input context; nil when there is none (or BUI_IBUS=0).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusAddressFileName"></span><code>function <strong>IBusAddressFileName</strong>(const AMachineId, ADisplay: string): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The name of ibus-daemon's address file for a machine and an X display such as ':0', ':1.0' or 'host:2'.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusAddressFromFile"></span><code>function <strong>IBusAddressFromFile</strong>(const AContents: string): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The IBUS_ADDRESS value in the contents of an address file, or ''.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="Utf8ByteOffset"></span><code>function <strong>Utf8ByteOffset</strong>(const S: string; ACharIndex: Int): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The byte offset of the ACharIndex'th code point of a UTF-8 string.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="WriteIBusText"></span><code>procedure <strong>WriteIBusText</strong>(W: <a href="bui.platform.dbus.TDBusWriter.html">TDBusWriter</a>; const AText: string);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Writes an IBusText (the variant IBus passes text in), for test services.</p>
+</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TIBusCommitProc"></span><code><strong>TIBusCommitProc</strong> = reference to procedure(const AText: string);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TIBusPreeditProc"></span><code><strong>TIBusPreeditProc</strong> = reference to procedure(const AText: string; ACaret: Int32; AVisible: Boolean);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The pre-edit text with the IME's cursor as a byte offset into it; an empty or invisible pre-edit ends the composition.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TIBusForwardKeyProc"></span><code><strong>TIBusForwardKeyProc</strong> = reference to procedure(AKeySym, AKeycode, AState: UInt32);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A key the input method hands back for the application to handle.</p>
+</td></tr>
+</table>
+<h3 class="detail">Constants</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusCapPreeditText"></span><code><strong>IBusCapPreeditText</strong> = 1;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+IBus capability bits (SetCapabilities).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusCapFocus"></span><code><strong>IBusCapFocus</strong> = 8;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusReleaseMask"></span><code><strong>IBusReleaseMask</strong> = 1 shl 30;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The key-release bit of a ProcessKeyEvent state.</p>
+</td></tr>
+</table>
+<h3 class="detail">Variables</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IBusAddressOverride"></span><code><strong>IBusAddressOverride</strong>: string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+When set, ConnectIBus uses this address instead of looking for IBus: for tests, which point it at a fake IBus.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

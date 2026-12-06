@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.text.paragraph</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.text.paragraph</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Multi-line paragraph layout (docs/text-design.adoc, &quot;Layout&quot;).
+
+<p>TParagraphLayout takes a string (hard breaks at line separators), a font, an optional wrap width, an alignment and a base direction, and produces positioned lines:
+
+<p>* hard paragraphs are split at mandatory breaks; each is resolved with the bidirectional algorithm (bui.core.bidi); * code points take the first face (the font's, then the registered fallback faces) that has a glyph for them; runs of one paragraph, one level and one face are shaped together; odd levels shape mirrored characters (BidiMirroring); * lines are wrapped greedily at UAX #14 opportunities, falling back to grapheme boundaries for a word wider than the line; trailing white space hangs and is not measured; * each line is reordered visually (L1, L2) and aligned.
+
+<p>Carets, hit tests and selection rectangles work in byte offsets at grapheme boundaries. A caret's x is the leading edge of the grapheme at its offset (the left edge for left-to-right text, the right edge for right-to-left text).</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.text.paragraph.TPlacedGlyph.html"><code>TPlacedGlyph</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.text.paragraph.TGraphemeBox.html"><code>TGraphemeBox</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.text.paragraph.TLayoutLine.html"><code>TLayoutLine</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.text.paragraph.TParagraphLayout.html"><code>TParagraphLayout</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.text.paragraph.html#IsWordCharacter">IsWordCharacter</a></strong>(ACp: UInt32): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>procedure <strong><a href="bui.text.paragraph.html#AddFallbackFace">AddFallbackFace</a></strong>(AFace: <a href="bui.text.font.TFontFace.html">TFontFace</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.text.paragraph.html#ClearFallbackFaces">ClearFallbackFaces</a></strong>();</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.text.paragraph.html#TTextAlign">TTextAlign</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.text.paragraph.html#TRectFArray">TRectFArray</a></strong> = array of TRectF;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="IsWordCharacter"></span><code>function <strong>IsWordCharacter</strong>(ACp: UInt32): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Letters, digits, marks and connector underscores: what word movement and double-click selection treat as part of a word.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AddFallbackFace"></span><code>procedure <strong>AddFallbackFace</strong>(AFace: <a href="bui.text.font.TFontFace.html">TFontFace</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Faces tried, in order, for code points the primary face lacks.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ClearFallbackFaces"></span><code>procedure <strong>ClearFallbackFaces</strong>();</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTextAlign"></span><code><strong>TTextAlign</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Start and End follow the paragraph direction; Left, Centre and Right do not.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="taStart">taStart</span></li>
+<li>
+<span id="taEnd">taEnd</span></li>
+<li>
+<span id="taLeft">taLeft</span></li>
+<li>
+<span id="taCentre">taCentre</span></li>
+<li>
+<span id="taRight">taRight</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TRectFArray"></span><code><strong>TRectFArray</strong> = array of TRectF;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

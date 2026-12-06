@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.dialogs: Class TFileDialog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TFileDialog"></span><h1 class="cio">Class TFileDialog</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section">Fields</div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.widgets.dialogs.html">bui.widgets.dialogs</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TFileDialog = class(<a class="normal" href="bui.widgets.dialogs.TDialog.html">TDialog</a>)</code></p>
+<h2 class="description">Description</h2>
+<p>
+A file chooser in the manner of Qt's and fpGUI's: a row of navigation buttons beside a &quot;Look in&quot; list of the folder's parents, the places (shortcuts) on the left, the folder in a table or as icons, and the name and type below.
+
+<p>Places come from SharedPlaces unless others are given; they can be added from the file list's context menu or by dragging a folder onto them, reordered by dragging, and removed from their own context menu. The file list's context menu also renames, deletes (to the trash), makes folders, shows hidden files and switches the view.
+
+<p>The filter is one or more choices separated by '|', each a text with the patterns in brackets, or bare patterns: 'Ledgers (*.ledger)|All files (*)', '*.png;*.jpg' or '*'.</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="ancestor"><a class="normal" href="bui.toolkit.widget.TWidget.html">TWidget</a></li>
+<li class="ancestor"><a class="normal" href="bui.toolkit.widget.TPopup.html">TPopup</a></li>
+<li class="ancestor"><a class="normal" href="bui.widgets.dialogs.TDialog.html">TDialog</a></li>
+<li class="thisitem">TFileDialog</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#Accept">Accept</a></strong>(): Boolean; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#KeyDown">KeyDown</a></strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#InitialFocus">InitialFocus</a></strong>(): <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; override;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#ReleaseHandlers">ReleaseHandlers</a></strong>(); override;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.widgets.dialogs.TFileDialog.html#Create">Create</a></strong>(const ATitle: string; AMode: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a>; const ADirectory: string; const AFilter: string = '*'; APlaces: <a href="bui.widgets.places.TPlaces.html">TPlaces</a> = nil);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#ChangeDirectory">ChangeDirectory</a></strong>(const ADirectory: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#GoBack">GoBack</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#GoForward">GoForward</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#GoUp">GoUp</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#GoHome">GoHome</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#Refresh">Refresh</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#CanGoBack">CanGoBack</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#CanGoForward">CanGoForward</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#SetViewMode">SetViewMode</a></strong>(AMode: <a href="bui.widgets.dialogs.html#TFileViewMode">TFileViewMode</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#SelectedPath">SelectedPath</a></strong>(): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#EntryCount">EntryCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#Entry">Entry</a></strong>(AIndex: Int): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#EntryIsFolder">EntryIsFolder</a></strong>(AIndex: Int): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#CurrentEntry">CurrentEntry</a></strong>(): <a href="bui.widgets.dialogs.TFileEntry.html">TFileEntry</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#SelectEntry">SelectEntry</a></strong>(const AName: string): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#CreateFolder">CreateFolder</a></strong>(const AName: string): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#RenameEntry">RenameEntry</a></strong>(const AOld, ANew: string): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#NewFolder">NewFolder</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#DeleteEntry">DeleteEntry</a></strong>(const AName: string);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.TFileDialog.html#PromptRename">PromptRename</a></strong>(const AName: string);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#FilterCount">FilterCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.TFileDialog.html#FilterText">FilterText</a></strong>(AIndex: Int): string;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#Directory">Directory</a></strong>: string read FDirectory;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#Mode">Mode</a></strong>: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a> read FMode;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#NameEdit">NameEdit</a></strong>: <a href="bui.widgets.edit.TEdit.html">TEdit</a> read FName;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#ViewMode">ViewMode</a></strong>: <a href="bui.widgets.dialogs.html#TFileViewMode">TFileViewMode</a> read FViewMode write <a href="bui.widgets.dialogs.TFileDialog.html#SetViewMode">SetViewMode</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#ShowHidden">ShowHidden</a></strong>: Boolean read FShowHidden write SetShowHidden;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#FilterIndex">FilterIndex</a></strong>: Int read FFilterIndex write SetFilterIndex;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#Places">Places</a></strong>: <a href="bui.widgets.places.TPlaces.html">TPlaces</a> read FPlaces;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#PlacesBar">PlacesBar</a></strong>: <a href="bui.widgets.sidebar.TSideBar.html">TSideBar</a> read FPlacesBar;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#FileTable">FileTable</a></strong>: <a href="bui.widgets.views.TTableView.html">TTableView</a> read FTable;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#FileIcons">FileIcons</a></strong>: <a href="bui.widgets.iconview.TIconView.html">TIconView</a> read FIconView;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#LookIn">LookIn</a></strong>: <a href="bui.widgets.menus.TComboBox.html">TComboBox</a> read FLookIn;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#TrashFunc">TrashFunc</a></strong>: <a href="bui.widgets.dialogs.html#TTrashFunc">TTrashFunc</a> read FTrash write FTrash;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.dialogs.TFileDialog.html#ConfirmOverwrite">ConfirmOverwrite</a></strong>: Boolean read FConfirmOverwrite write FConfirmOverwrite;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="Accept"></span><code>function <strong>Accept</strong>(): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="KeyDown"></span><code>function <strong>KeyDown</strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="protected.gif" alt="Protected" title="Protected"></a></td>
+<td class="itemcode"><span id="InitialFocus"></span><code>function <strong>InitialFocus</strong>(): <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ReleaseHandlers"></span><code>procedure <strong>ReleaseHandlers</strong>(); override;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(const ATitle: string; AMode: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a>; const ADirectory: string; const AFilter: string = '*'; APlaces: <a href="bui.widgets.places.TPlaces.html">TPlaces</a> = nil);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+APlaces nil: SharedPlaces.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ChangeDirectory"></span><code>procedure <strong>ChangeDirectory</strong>(const ADirectory: string);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Shows ADirectory, remembering the folder shown for Back.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="GoBack"></span><code>procedure <strong>GoBack</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="GoForward"></span><code>procedure <strong>GoForward</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="GoUp"></span><code>procedure <strong>GoUp</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="GoHome"></span><code>procedure <strong>GoHome</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Refresh"></span><code>procedure <strong>Refresh</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Reads the folder again.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CanGoBack"></span><code>function <strong>CanGoBack</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CanGoForward"></span><code>function <strong>CanGoForward</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetViewMode"></span><code>procedure <strong>SetViewMode</strong>(AMode: <a href="bui.widgets.dialogs.html#TFileViewMode">TFileViewMode</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SelectedPath"></span><code>function <strong>SelectedPath</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="EntryCount"></span><code>function <strong>EntryCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The entries shown, folders first, each in name order.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Entry"></span><code>function <strong>Entry</strong>(AIndex: Int): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="EntryIsFolder"></span><code>function <strong>EntryIsFolder</strong>(AIndex: Int): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CurrentEntry"></span><code>function <strong>CurrentEntry</strong>(): <a href="bui.widgets.dialogs.TFileEntry.html">TFileEntry</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The entry selected in the view shown, or nil.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SelectEntry"></span><code>function <strong>SelectEntry</strong>(const AName: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Selects the entry named AName in the view shown; False when there is none.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CreateFolder"></span><code>function <strong>CreateFolder</strong>(const AName: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Makes a folder in the folder shown and selects it; False (nothing made) when the name is taken or not a plain name.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RenameEntry"></span><code>function <strong>RenameEntry</strong>(const AOld, ANew: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Renames an entry of the folder shown; False when it cannot.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="NewFolder"></span><code>procedure <strong>NewFolder</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Asks for a name, then makes the folder (the New Folder button).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="DeleteEntry"></span><code>procedure <strong>DeleteEntry</strong>(const AName: string);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Asks, then moves the entry to the trash (or, asked again, deletes it).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PromptRename"></span><code>procedure <strong>PromptRename</strong>(const AName: string);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Asks for a new name, then renames the entry.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FilterCount"></span><code>function <strong>FilterCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FilterText"></span><code>function <strong>FilterText</strong>(AIndex: Int): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Directory"></span><code>property <strong>Directory</strong>: string read FDirectory;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Mode"></span><code>property <strong>Mode</strong>: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a> read FMode;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="NameEdit"></span><code>property <strong>NameEdit</strong>: <a href="bui.widgets.edit.TEdit.html">TEdit</a> read FName;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ViewMode"></span><code>property <strong>ViewMode</strong>: <a href="bui.widgets.dialogs.html#TFileViewMode">TFileViewMode</a> read FViewMode write <a href="bui.widgets.dialogs.TFileDialog.html#SetViewMode">SetViewMode</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ShowHidden"></span><code>property <strong>ShowHidden</strong>: Boolean read FShowHidden write SetShowHidden;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FilterIndex"></span><code>property <strong>FilterIndex</strong>: Int read FFilterIndex write SetFilterIndex;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Places"></span><code>property <strong>Places</strong>: <a href="bui.widgets.places.TPlaces.html">TPlaces</a> read FPlaces;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PlacesBar"></span><code>property <strong>PlacesBar</strong>: <a href="bui.widgets.sidebar.TSideBar.html">TSideBar</a> read FPlacesBar;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FileTable"></span><code>property <strong>FileTable</strong>: <a href="bui.widgets.views.TTableView.html">TTableView</a> read FTable;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FileIcons"></span><code>property <strong>FileIcons</strong>: <a href="bui.widgets.iconview.TIconView.html">TIconView</a> read FIconView;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LookIn"></span><code>property <strong>LookIn</strong>: <a href="bui.widgets.menus.TComboBox.html">TComboBox</a> read FLookIn;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TrashFunc"></span><code>property <strong>TrashFunc</strong>: <a href="bui.widgets.dialogs.html#TTrashFunc">TTrashFunc</a> read FTrash write FTrash;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+How Delete moves an entry to the trash; IO.Files.MoveToTrash unless set (tests use a stand-in).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ConfirmOverwrite"></span><code>property <strong>ConfirmOverwrite</strong>: Boolean read FConfirmOverwrite write FConfirmOverwrite;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Whether saving over a file that exists asks first (the default). Off for an application that asks itself, after adding an extension to the name, say.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

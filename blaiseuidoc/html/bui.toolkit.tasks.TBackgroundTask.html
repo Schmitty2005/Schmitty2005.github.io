@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.tasks: Class TBackgroundTask</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TBackgroundTask"></span><h1 class="cio">Class TBackgroundTask</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section">Properties</div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.toolkit.tasks.html">bui.toolkit.tasks</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TBackgroundTask&lt;T&gt; = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TBackgroundTask</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FPlatform">FPlatform</a></strong>: <a href="bui.platform.IPlatform.html">IPlatform</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FContext">FContext</a></strong>: <a href="bui.toolkit.tasks.TTaskContext.html">TTaskContext</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FJob">FJob</a></strong>: <a href="bui.toolkit.tasks.TTaskJob.html">TTaskJob</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FRunning">FRunning</a></strong>: Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FSelf">FSelf</a></strong>: TObject;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FValue">FValue</a></strong>: T;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FError">FError</a></strong>: <a href="bui.toolkit.tasks.TTaskError.html">TTaskError</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Progress">Progress</a></strong>: TSignal&lt;<a href="bui.toolkit.tasks.TTaskProgress.html">TTaskProgress</a>&gt;;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Succeeded">Succeeded</a></strong>: TSignal&lt;T&gt;;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Failed">Failed</a></strong>: TSignal&lt;<a href="bui.toolkit.tasks.TTaskError.html">TTaskError</a>&gt;;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Finished">Finished</a></strong>: TNotifySignal;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Start">Start</a></strong>(AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#ProgressDelivery">ProgressDelivery</a></strong>(): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#FinishStep">FinishStep</a></strong>(): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#WorkerBody">WorkerBody</a></strong>(AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Create">Create</a></strong>(APlatform: <a href="bui.platform.IPlatform.html">IPlatform</a>); static </code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Run">Run</a></strong>(APlatform: <a href="bui.platform.IPlatform.html">IPlatform</a>; AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;): <a href="bui.toolkit.tasks.TBackgroundTask.html">TBackgroundTask</a>&lt;T&gt;;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#Cancel">Cancel</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#IsRunning">IsRunning</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.tasks.TBackgroundTask.html#WaitForWork">WaitForWork</a></strong>();</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FPlatform"></span><code><strong>FPlatform</strong>: <a href="bui.platform.IPlatform.html">IPlatform</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Internal: public only because Blaise checks a generic's private members from the unit that specialises it (docs/blaise-patches).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FContext"></span><code><strong>FContext</strong>: <a href="bui.toolkit.tasks.TTaskContext.html">TTaskContext</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FJob"></span><code><strong>FJob</strong>: <a href="bui.toolkit.tasks.TTaskJob.html">TTaskJob</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FRunning"></span><code><strong>FRunning</strong>: Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FSelf"></span><code><strong>FSelf</strong>: TObject;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FValue"></span><code><strong>FValue</strong>: T;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FError"></span><code><strong>FError</strong>: <a href="bui.toolkit.tasks.TTaskError.html">TTaskError</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Progress"></span><code><strong>Progress</strong>: TSignal&lt;<a href="bui.toolkit.tasks.TTaskProgress.html">TTaskProgress</a>&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Succeeded"></span><code><strong>Succeeded</strong>: TSignal&lt;T&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Failed"></span><code><strong>Failed</strong>: TSignal&lt;<a href="bui.toolkit.tasks.TTaskError.html">TTaskError</a>&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Finished"></span><code><strong>Finished</strong>: TNotifySignal;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Start"></span><code>procedure <strong>Start</strong>(AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ProgressDelivery"></span><code>function <strong>ProgressDelivery</strong>(): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Each of the task's three closures is made in a method of its own: the closures of one routine share an environment, and with them a cycle through the task, its context and the work (which captures whatever started the task) would keep all of it alive for ever.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FinishStep"></span><code>function <strong>FinishStep</strong>(): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="WorkerBody"></span><code>function <strong>WorkerBody</strong>(AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;): <a href="bui.platform.html#TProc">TProc</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(APlatform: <a href="bui.platform.IPlatform.html">IPlatform</a>); static </code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Run"></span><code>function <strong>Run</strong>(APlatform: <a href="bui.platform.IPlatform.html">IPlatform</a>; AWork: <a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a>&lt;T&gt;): <a href="bui.toolkit.tasks.TBackgroundTask.html">TBackgroundTask</a>&lt;T&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Starts AWork on a thread of its own.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Cancel"></span><code>procedure <strong>Cancel</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Asks the work to stop (TTaskContext.Cancelled); it still finishes, as it chooses to.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsRunning"></span><code>function <strong>IsRunning</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Whether Finished has not been delivered yet.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="WaitForWork"></span><code>procedure <strong>WaitForWork</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Blocks until the work has returned; its signals are still delivered by the event loop. For shutdown and tests: on the UI thread this freezes the window while it waits.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

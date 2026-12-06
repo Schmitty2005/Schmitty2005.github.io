@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform.posix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.platform.posix</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section">Types</div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constants</a></div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+POSIX system calls for the Wayland and X11 backends: Unix-domain sockets, file-descriptor passing (SCM_RIGHTS), poll, eventfd and shared memory. Only libc is used (the dependency policy's &quot;system interfaces&quot;).
+
+<p>Structure layouts differ between Linux and FreeBSD (msghdr, cmsghdr, sockaddr_un); both are encoded here. Linux x86-64 is tested; the FreeBSD layouts follow its headers and are untested.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.posix.TPollFd.html"><code>TPollFd</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.posix.EPosixError.html"><code>EPosixError</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#UnixConnect">UnixConnect</a></strong>(const APath: string): Int32;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#UnixConnectAbstract">UnixConnectAbstract</a></strong>(const AName: string): Int32;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#UserId">UserId</a></strong>(): UInt32;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#ProcessorCount">ProcessorCount</a></strong>(): Int32;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#SendWithFds">SendWithFds</a></strong>(AFd: Int32; ABuf: Pointer; ALen: Int; const AFds: array of Int32): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#RecvWithFds">RecvWithFds</a></strong>(AFd: Int32; ABuf: Pointer; ALen: Int; var AFds: array of Int32; var AFdCount: Int): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#PollFds">PollFds</a></strong>(var AFds: array of <a href="bui.platform.posix.TPollFd.html">TPollFd</a>; ATimeoutMs: Int32): Int32;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#CreateEventFd">CreateEventFd</a></strong>(): Int32;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.posix.html#SignalEventFd">SignalEventFd</a></strong>(AFd: Int32);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.posix.html#DrainEventFd">DrainEventFd</a></strong>(AFd: Int32);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#CreateShmFile">CreateShmFile</a></strong>(ASize: Int64): Int32;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#MapShared">MapShared</a></strong>(AFd: Int32; ASize: Int64; AWritable: Boolean): Pointer;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.posix.html#Unmap">Unmap</a></strong>(AAddr: Pointer; ASize: Int64);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#CloseFd">CloseFd</a></strong>(AFd: Int32): Int32;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#ReadFd">ReadFd</a></strong>(AFd: Int32; ABuf: Pointer; ALen: Int): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#WriteFd">WriteFd</a></strong>(AFd: Int32; ABuf: Pointer; ALen: Int): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.posix.html#CopyMemory">CopyMemory</a></strong>(ADest, ASrc: Pointer; ALen: Int);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#GetEnv">GetEnv</a></strong>(const AName: string): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#HostName">HostName</a></strong>(): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#LoadLibrary">LoadLibrary</a></strong>(const AName: string): Pointer;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.posix.html#GetProcAddress">GetProcAddress</a></strong>(AHandle: Pointer; const AName: string): Pointer;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Constants"></span><h3 class="summary">Constants</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.posix.html#POLLIN">POLLIN</a></strong> = $0001;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.posix.html#POLLOUT">POLLOUT</a></strong> = $0004;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.posix.html#POLLERR">POLLERR</a></strong> = $0008;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.posix.html#POLLHUP">POLLHUP</a></strong> = $0010;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="UnixConnect"></span><code>function <strong>UnixConnect</strong>(const APath: string): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Connect a stream socket to a Unix-domain path; returns the fd or -1.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="UnixConnectAbstract"></span><code>function <strong>UnixConnectAbstract</strong>(const AName: string): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Connect to a Linux abstract-namespace socket (D-Bus 'unix:abstract=').</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="UserId"></span><code>function <strong>UserId</strong>(): UInt32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The real user id (D-Bus EXTERNAL authentication).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ProcessorCount"></span><code>function <strong>ProcessorCount</strong>(): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Online processors (sysconf), at least 1.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SendWithFds"></span><code>function <strong>SendWithFds</strong>(AFd: Int32; ABuf: Pointer; ALen: Int; const AFds: array of Int32): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Send ALen bytes with optional file descriptors attached.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="RecvWithFds"></span><code>function <strong>RecvWithFds</strong>(AFd: Int32; ABuf: Pointer; ALen: Int; var AFds: array of Int32; var AFdCount: Int): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Receive up to ALen bytes; received descriptors are appended to AFds and AFdCount is increased. Returns bytes read (0 on EOF, -1 on error).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="PollFds"></span><code>function <strong>PollFds</strong>(var AFds: array of <a href="bui.platform.posix.TPollFd.html">TPollFd</a>; ATimeoutMs: Int32): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CreateEventFd"></span><code>function <strong>CreateEventFd</strong>(): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+An eventfd for waking a poll loop; -1 on macOS.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SignalEventFd"></span><code>procedure <strong>SignalEventFd</strong>(AFd: Int32);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="DrainEventFd"></span><code>procedure <strong>DrainEventFd</strong>(AFd: Int32);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CreateShmFile"></span><code>function <strong>CreateShmFile</strong>(ASize: Int64): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+An anonymous shared-memory file of ASize bytes (memfd); -1 on macOS.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="MapShared"></span><code>function <strong>MapShared</strong>(AFd: Int32; ASize: Int64; AWritable: Boolean): Pointer;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="Unmap"></span><code>procedure <strong>Unmap</strong>(AAddr: Pointer; ASize: Int64);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CloseFd"></span><code>function <strong>CloseFd</strong>(AFd: Int32): Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ReadFd"></span><code>function <strong>ReadFd</strong>(AFd: Int32; ABuf: Pointer; ALen: Int): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="WriteFd"></span><code>function <strong>WriteFd</strong>(AFd: Int32; ABuf: Pointer; ALen: Int): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CopyMemory"></span><code>procedure <strong>CopyMemory</strong>(ADest, ASrc: Pointer; ALen: Int);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="GetEnv"></span><code>function <strong>GetEnv</strong>(const AName: string): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="HostName"></span><code>function <strong>HostName</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="LoadLibrary"></span><code>function <strong>LoadLibrary</strong>(const AName: string): Pointer;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Load a shared library at run time (optional plug-ins such as libxkbcommon); nil when absent.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="GetProcAddress"></span><code>function <strong>GetProcAddress</strong>(AHandle: Pointer; const AName: string): Pointer;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Constants</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="POLLIN"></span><code><strong>POLLIN</strong> = $0001;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="POLLOUT"></span><code><strong>POLLOUT</strong> = $0004;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="POLLERR"></span><code><strong>POLLERR</strong> = $0008;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="POLLHUP"></span><code><strong>POLLHUP</strong> = $0010;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

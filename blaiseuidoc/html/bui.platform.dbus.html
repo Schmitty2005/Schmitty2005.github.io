@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform.dbus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.platform.dbus</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+A D-Bus client (D23): the wire protocol written in Blaise, no libdbus.
+
+<p>* Transport: Unix-domain sockets, 'unix:path=' and 'unix:abstract=' addresses, SASL EXTERNAL authentication. * Messages: little-endian marshalling of every basic type, arrays, structs, dict entries and variants (TDBusWriter, TDBusReader), the header fields, method calls, returns, errors and signals. * TDBusConnection: Hello, blocking calls that keep dispatching incoming messages while they wait, signals, and exported objects (a handler receives every incoming method call and replies). Unix fds are not passed.
+
+<p>Used by the AT-SPI bridge (bui.toolkit.atspi) and later the portals. Written to move to the Blaise stdlib later.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.dbus.EDBusError.html"><code>EDBusError</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.dbus.TDBusWriter.html"><code>TDBusWriter</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.dbus.TDBusReader.html"><code>TDBusReader</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.dbus.TDBusMessage.html"><code>TDBusMessage</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.platform.dbus.TDBusConnection.html"><code>TDBusConnection</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.dbus.html#MethodCall">MethodCall</a></strong>(const ADestination, APath, AInterface, AMember: string): <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.dbus.html#SessionBusAddress">SessionBusAddress</a></strong>(): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.dbus.html#DBusAlignment">DBusAlignment</a></strong>(const ASig: string): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.dbus.html#DBusTypeLength">DBusTypeLength</a></strong>(const ASig: string; AIndex: Int): Int;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.dbus.html#TDBusMessageKind">TDBusMessageKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.dbus.html#TDBusHandler">TDBusHandler</a></strong> = reference to function(AConn: <a href="bui.platform.dbus.TDBusConnection.html">TDBusConnection</a>; AMsg: <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.dbus.html#TDBusSignalHandler">TDBusSignalHandler</a></strong> = reference to procedure(AMsg: <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>);</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="MethodCall"></span><code>function <strong>MethodCall</strong>(const ADestination, APath, AInterface, AMember: string): <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SessionBusAddress"></span><code>function <strong>SessionBusAddress</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The session bus address from DBUS_SESSION_BUS_ADDRESS.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="DBusAlignment"></span><code>function <strong>DBusAlignment</strong>(const ASig: string): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Alignment of the first type in ASig.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="DBusTypeLength"></span><code>function <strong>DBusTypeLength</strong>(const ASig: string; AIndex: Int): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The length of the first complete type in ASig starting at AIndex.</p>
+</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDBusMessageKind"></span><code><strong>TDBusMessageKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="dmInvalid">dmInvalid</span></li>
+<li>
+<span id="dmMethodCall">dmMethodCall</span></li>
+<li>
+<span id="dmMethodReturn">dmMethodReturn</span></li>
+<li>
+<span id="dmError">dmError</span></li>
+<li>
+<span id="dmSignal">dmSignal</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDBusHandler"></span><code><strong>TDBusHandler</strong> = reference to function(AConn: <a href="bui.platform.dbus.TDBusConnection.html">TDBusConnection</a>; AMsg: <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Handles an incoming method call; returns True when it replied.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDBusSignalHandler"></span><code><strong>TDBusSignalHandler</strong> = reference to procedure(AMsg: <a href="bui.platform.dbus.TDBusMessage.html">TDBusMessage</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.theme: Class TTheme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TTheme"></span><h1 class="cio">Class TTheme</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section">Fields</div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.toolkit.theme.html">bui.toolkit.theme</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TTheme = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TTheme</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.toolkit.theme.TTheme.html#Create">Create</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.TTheme.html#Color">Color</a></strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>): TColor; overload;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.TTheme.html#ColorFor">ColorFor</a></strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>): TColor;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.TTheme.html#Metric">Metric</a></strong>(AMetric: <a href="bui.toolkit.theme.html#TMetric">TMetric</a>): Float32;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.TTheme.html#Font">Font</a></strong>(AStyle: <a href="bui.toolkit.theme.html#TTextStyle">TTextStyle</a>): <a href="bui.text.layout.TFont.html">TFont</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#SetColor">SetColor</a></strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const ALight, ADark: TColor);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#SetStyleColor">SetStyleColor</a></strong>(const AStyleClass: string; ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const AColor: TColor); overload;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#SetStyleColor">SetStyleColor</a></strong>(const AStyleClass: string; ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const ALight, ADark: TColor); overload;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#SetMetric">SetMetric</a></strong>(AMetric: <a href="bui.toolkit.theme.html#TMetric">TMetric</a>; AValue: Float32);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintFocusRing">PaintFocusRing</a></strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintControlFrame">PaintControlFrame</a></strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintCheckMark">PaintCheckMark</a></strong>(ACanvas: ICanvas; const R: TRectF; const AColor: TColor); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintButton">PaintButton</a></strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintToolButton">PaintToolButton</a></strong>(ACanvas: ICanvas; const R: TRectF; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintCheckBox">PaintCheckBox</a></strong>(ACanvas: ICanvas; const ABox: TRectF; AChecked: Boolean; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintRadioButton">PaintRadioButton</a></strong>(ACanvas: ICanvas; const ABox: TRectF; AChecked: Boolean; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintSlider">PaintSlider</a></strong>(ACanvas: ICanvas; const ATrack: TRectF; AThumbX: Float32; const AThumb: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintProgressBar">PaintProgressBar</a></strong>(ACanvas: ICanvas; const ABounds: TRectF; AValue: Float64; AIndeterminate: Boolean); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintTextFieldFrame">PaintTextFieldFrame</a></strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintSpinButtons">PaintSpinButtons</a></strong>(ACanvas: ICanvas; const AButtons: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintComboBox">PaintComboBox</a></strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintGroupBox">PaintGroupBox</a></strong>(ACanvas: ICanvas; const ABounds: TRectF; ATitleHeight: Float32; ATitle: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintSeparator">PaintSeparator</a></strong>(ACanvas: ICanvas; const ABounds: TRectF; AVertical: Boolean); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintBar">PaintBar</a></strong>(ACanvas: ICanvas; const ABounds: TRectF; AKind: <a href="bui.toolkit.theme.html#TBarKind">TBarKind</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintMenuBarItem">PaintMenuBarItem</a></strong>(ACanvas: ICanvas; const R: TRectF; AOpen: Boolean; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; APadding: Float32); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintMenuItem">PaintMenuItem</a></strong>(ACanvas: ICanvas; const R: TRectF; const AItem: <a href="bui.toolkit.theme.TMenuRowPaint.html">TMenuRowPaint</a>); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintPopupFrame">PaintPopupFrame</a></strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintPopupShadow">PaintPopupShadow</a></strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintTooltip">PaintTooltip</a></strong>(ACanvas: ICanvas; const R: TRectF; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintTabPane">PaintTabPane</a></strong>(ACanvas: ICanvas; const APane: TRectF); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintTab">PaintTab</a></strong>(ACanvas: ICanvas; const R: TRectF; ASelected: Boolean; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; APadding: Float32); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintTabCloseButton">PaintTabCloseButton</a></strong>(ACanvas: ICanvas; const R: TRectF; AHover: Boolean); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintSplitterHandle">PaintSplitterHandle</a></strong>(ACanvas: ICanvas; const AHandle: TRectF; AVertical, AActive: Boolean; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; AHandleSize: Float32); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintScrollThumb">PaintScrollThumb</a></strong>(ACanvas: ICanvas; const R: TRectF; AActive: Boolean); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintViewBackground">PaintViewBackground</a></strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintViewBorder">PaintViewBorder</a></strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintViewScrollThumb">PaintViewScrollThumb</a></strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintRowBackground">PaintRowBackground</a></strong>(ACanvas: ICanvas; const R: TRectF; ASelected, AFocused, ACurrentRing: Boolean); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.TTheme.html#RowTextColor">RowTextColor</a></strong>(ASelected, AFocused: Boolean): TColor; virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintDisclosure">PaintDisclosure</a></strong>(ACanvas: ICanvas; AX, ACentreY: Float32; AExpanded: Boolean; const AColor: TColor); virtual;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintHeaderBackground">PaintHeaderBackground</a></strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.TTheme.html#PaintHeaderCell">PaintHeaderCell</a></strong>(ACanvas: ICanvas; AX, AWidth, AHeight: Float32; ATitle: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; ASort: <a href="bui.toolkit.theme.html#TSortIndicator">TSortIndicator</a>); virtual;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.theme.TTheme.html#Dark">Dark</a></strong>: Boolean read FDark write FDark;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Color"></span><code>function <strong>Color</strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>): TColor; overload;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ColorFor"></span><code>function <strong>ColorFor</strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>): TColor;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The colour for a role in a style class and state: style-class overrides first, then the state adjustments for interactive roles.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Metric"></span><code>function <strong>Metric</strong>(AMetric: <a href="bui.toolkit.theme.html#TMetric">TMetric</a>): Float32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Font"></span><code>function <strong>Font</strong>(AStyle: <a href="bui.toolkit.theme.html#TTextStyle">TTextStyle</a>): <a href="bui.text.layout.TFont.html">TFont</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetColor"></span><code>procedure <strong>SetColor</strong>(ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const ALight, ADark: TColor);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetStyleColor"></span><code>procedure <strong>SetStyleColor</strong>(const AStyleClass: string; ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const AColor: TColor); overload;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A style-class colour for both appearances, or one for each.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetStyleColor"></span><code>procedure <strong>SetStyleColor</strong>(const AStyleClass: string; ARole: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a>; const ALight, ADark: TColor); overload;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetMetric"></span><code>procedure <strong>SetMetric</strong>(AMetric: <a href="bui.toolkit.theme.html#TMetric">TMetric</a>; AValue: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintFocusRing"></span><code>procedure <strong>PaintFocusRing</strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Part painters (docs/widget-model-design.adoc, &quot;Painters&quot;). A widget passes the geometry it laid out, its states and its style class; the painter decides every colour, border, radius, shadow and glyph. A look overrides the painters it draws differently.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintControlFrame"></span><code>procedure <strong>PaintControlFrame</strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The face of a push button or combo box, with the focus ring.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintCheckMark"></span><code>procedure <strong>PaintCheckMark</strong>(ACanvas: ICanvas; const R: TRectF; const AColor: TColor); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintButton"></span><code>procedure <strong>PaintButton</strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A push button and its centred label; wsChecked is a latched toggle button.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintToolButton"></span><code>procedure <strong>PaintToolButton</strong>(ACanvas: ICanvas; const R: TRectF; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintCheckBox"></span><code>procedure <strong>PaintCheckBox</strong>(ACanvas: ICanvas; const ABox: TRectF; AChecked: Boolean; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The indicator only; the widget draws the label beside it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintRadioButton"></span><code>procedure <strong>PaintRadioButton</strong>(ACanvas: ICanvas; const ABox: TRectF; AChecked: Boolean; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintSlider"></span><code>procedure <strong>PaintSlider</strong>(ACanvas: ICanvas; const ATrack: TRectF; AThumbX: Float32; const AThumb: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ATrack is the groove, AThumbX the thumb's centre and AThumb its rectangle.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintProgressBar"></span><code>procedure <strong>PaintProgressBar</strong>(ACanvas: ICanvas; const ABounds: TRectF; AValue: Float64; AIndeterminate: Boolean); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ABounds is the whole widget; AValue runs from 0 to 1.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintTextFieldFrame"></span><code>procedure <strong>PaintTextFieldFrame</strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The background and border of a text field, with the focus ring.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintSpinButtons"></span><code>procedure <strong>PaintSpinButtons</strong>(ACanvas: ICanvas; const AButtons: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The up and down buttons of a spin box, in AButtons.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintComboBox"></span><code>procedure <strong>PaintComboBox</strong>(ACanvas: ICanvas; const R: TRectF; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A closed combo box showing ALabel, with its drop-down arrow.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintGroupBox"></span><code>procedure <strong>PaintGroupBox</strong>(ACanvas: ICanvas; const ABounds: TRectF; ATitleHeight: Float32; ATitle: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; const AStyleClass: string; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ABounds is the whole group box; the title sits above the frame.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintSeparator"></span><code>procedure <strong>PaintSeparator</strong>(ACanvas: ICanvas; const ABounds: TRectF; AVertical: Boolean); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintBar"></span><code>procedure <strong>PaintBar</strong>(ACanvas: ICanvas; const ABounds: TRectF; AKind: <a href="bui.toolkit.theme.html#TBarKind">TBarKind</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The background of a tool bar, menu bar or status bar.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintMenuBarItem"></span><code>procedure <strong>PaintMenuBarItem</strong>(ACanvas: ICanvas; const R: TRectF; AOpen: Boolean; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; APadding: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintMenuItem"></span><code>procedure <strong>PaintMenuItem</strong>(ACanvas: ICanvas; const R: TRectF; const AItem: <a href="bui.toolkit.theme.TMenuRowPaint.html">TMenuRowPaint</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintPopupFrame"></span><code>procedure <strong>PaintPopupFrame</strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The frame of a popup: menus, combo box lists, dialogs.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintPopupShadow"></span><code>procedure <strong>PaintPopupShadow</strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The soft drop shadow under a popup (menu, list, tooltip, dialog) whose rectangle is R; it reaches past R, so it is painted before the popup's clip.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintTooltip"></span><code>procedure <strong>PaintTooltip</strong>(ACanvas: ICanvas; const R: TRectF; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintTabPane"></span><code>procedure <strong>PaintTabPane</strong>(ACanvas: ICanvas; const APane: TRectF); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The page area under a row of tabs.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintTab"></span><code>procedure <strong>PaintTab</strong>(ACanvas: ICanvas; const R: TRectF; ASelected: Boolean; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; ALabel: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; APadding: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintTabCloseButton"></span><code>procedure <strong>PaintTabCloseButton</strong>(ACanvas: ICanvas; const R: TRectF; AHover: Boolean); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The close button of a closable tab: R is the button's square.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintSplitterHandle"></span><code>procedure <strong>PaintSplitterHandle</strong>(ACanvas: ICanvas; const AHandle: TRectF; AVertical, AActive: Boolean; AStates: <a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a>; AHandleSize: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+AVertical: the handle separates panes side by side (a vertical bar).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintScrollThumb"></span><code>procedure <strong>PaintScrollThumb</strong>(ACanvas: ICanvas; const R: TRectF; AActive: Boolean); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+An overlay scroll bar thumb; AActive while hovered or dragged.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintViewBackground"></span><code>procedure <strong>PaintViewBackground</strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+List, tree and table views.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintViewBorder"></span><code>procedure <strong>PaintViewBorder</strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintViewScrollThumb"></span><code>procedure <strong>PaintViewScrollThumb</strong>(ACanvas: ICanvas; const R: TRectF; ARadius: Float32); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintRowBackground"></span><code>procedure <strong>PaintRowBackground</strong>(ACanvas: ICanvas; const R: TRectF; ASelected, AFocused, ACurrentRing: Boolean); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+AFocused: the view has focus; ACurrentRing: this is the current row and focus is visible.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RowTextColor"></span><code>function <strong>RowTextColor</strong>(ASelected, AFocused: Boolean): TColor; virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintDisclosure"></span><code>procedure <strong>PaintDisclosure</strong>(ACanvas: ICanvas; AX, ACentreY: Float32; AExpanded: Boolean; const AColor: TColor); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+A tree item's expand/collapse triangle at AX, centred on ACentreY.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintHeaderBackground"></span><code>procedure <strong>PaintHeaderBackground</strong>(ACanvas: ICanvas; const R: TRectF); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PaintHeaderCell"></span><code>procedure <strong>PaintHeaderCell</strong>(ACanvas: ICanvas; AX, AWidth, AHeight: Float32; ATitle: <a href="bui.text.layout.TTextLine.html">TTextLine</a>; ASort: <a href="bui.toolkit.theme.html#TSortIndicator">TSortIndicator</a>); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+One column header from AX, AWidth wide and AHeight high.</p>
+</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Dark"></span><code>property <strong>Dark</strong>: Boolean read FDark write FDark;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

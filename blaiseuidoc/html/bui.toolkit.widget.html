@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.widget</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.toolkit.widget</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section"><a class="section" href="#PasDoc-Variables">Variables</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+The widget tree, windows and the application (docs/widget-model-design.adoc, docs/layout-design.adoc).
+
+<p>Ownership (D10): a parent holds its children strongly; Parent and every sideways reference (focus, capture, hover) is [Weak]. Creating a widget with a parent inserts it into the tree; removing it releases it.
+
+<p>Layout (D13): Measure (constraints in, desired size out, cached) and Arrange (final bounds in parent coordinates). Arrange snaps edges to device pixels in window coordinates, so adjacent widgets share exact pixel edges at any scale.
+
+<p>Events arrive from the backend through TWindow (the IPlatformWindowSink). Pointer events go to the captured widget or the hit-tested one and bubble to ancestors until handled; keys go through the shortcut map, then to the focused widget, bubbling the same way.
+
+<p>Painting happens only in Frame: layout if needed, then the damaged region is repainted with the software renderer and presented.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TWidget.html"><code>TWidget</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TPopup.html"><code>TPopup</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TTooltipPopup.html"><code>TTooltipPopup</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.toolkit.widget.IWindowGpuRenderer.html"><code>IWindowGpuRenderer</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TDragData.html"><code>TDragData</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.toolkit.widget.IDropTarget.html"><code>IDropTarget</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TWindow.html"><code>TWindow</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.widget.TApplication.html"><code>TApplication</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.html#RendererDisplayName">RendererDisplayName</a></strong>(const AName: string): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.html#Application">Application</a></strong>(): <a href="bui.toolkit.widget.TApplication.html">TApplication</a>;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TWidgetFlag">TWidgetFlag</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TWidgetFlags">TWidgetFlags</a></strong> = set of <a href="bui.toolkit.widget.html#TWidgetFlag">TWidgetFlag</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TPopupPlacement">TPopupPlacement</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TGpuRendererFactory">TGpuRendererFactory</a></strong> = reference to function(AWindow: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>): <a href="bui.toolkit.widget.IWindowGpuRenderer.html">IWindowGpuRenderer</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TKeyPreview">TKeyPreview</a></strong> = reference to function(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TCloseQuery">TCloseQuery</a></strong> = reference to function(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#TApplicationHook">TApplicationHook</a></strong> = reference to procedure(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>);</code></td>
+</tr>
+</table>
+<span id="PasDoc-Variables"></span><h3 class="summary">Variables</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#ApplicationStarting">ApplicationStarting</a></strong>: <a href="bui.toolkit.widget.html#TApplicationHook">TApplicationHook</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.html#GpuRendererFactory">GpuRendererFactory</a></strong>: <a href="bui.toolkit.widget.html#TGpuRendererFactory">TGpuRendererFactory</a>;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="RendererDisplayName"></span><code>function <strong>RendererDisplayName</strong>(const AName: string): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A renderer's diagnostic name ('metal', 'reference') with its first letter capitalised, for display.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="Application"></span><code>function <strong>Application</strong>(): <a href="bui.toolkit.widget.TApplication.html">TApplication</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The most recently created application.</p>
+</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWidgetFlag"></span><code><strong>TWidgetFlag</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="wfVisible">wfVisible</span></li>
+<li>
+<span id="wfEnabled">wfEnabled</span></li>
+<li>
+<span id="wfFocusable">wfFocusable</span></li>
+<li>
+<span id="wfClipChildren">wfClipChildren</span></li>
+<li>
+<span id="wfHover">wfHover</span></li>
+<li>
+<span id="wfPressed">wfPressed</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWidgetFlags"></span><code><strong>TWidgetFlags</strong> = set of <a href="bui.toolkit.widget.html#TWidgetFlag">TWidgetFlag</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TPopupPlacement"></span><code><strong>TPopupPlacement</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="plBelow">plBelow</span></li>
+<li>
+<span id="plAbove">plAbove</span></li>
+<li>
+<span id="plRight">plRight</span></li>
+<li>
+<span id="plCentre">plCentre</span></li>
+<li>
+<span id="plAt">plAt</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TGpuRendererFactory"></span><code><strong>TGpuRendererFactory</strong> = reference to function(AWindow: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>): <a href="bui.toolkit.widget.IWindowGpuRenderer.html">IWindowGpuRenderer</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Creates a GPU renderer for a platform window, or nil when it cannot.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TKeyPreview"></span><code><strong>TKeyPreview</strong> = reference to function(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Sees a key event before commands and the focused widget; True consumes it. For application keymaps (chords, double-tapped modifiers).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCloseQuery"></span><code><strong>TCloseQuery</strong> = reference to function(): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Asked before the user closes a window from its title bar; False keeps it open.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TApplicationHook"></span><code><strong>TApplicationHook</strong> = reference to procedure(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Variables</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ApplicationStarting"></span><code><strong>ApplicationStarting</strong>: <a href="bui.toolkit.widget.html#TApplicationHook">TApplicationHook</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Run before an application's event loop starts. Units such as the accessibility bridges install themselves here, so linking one is enough to enable it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="GpuRendererFactory"></span><code><strong>GpuRendererFactory</strong>: <a href="bui.toolkit.widget.html#TGpuRendererFactory">TGpuRendererFactory</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Set by a linked GPU renderer unit (bui.toolkit.metal). Windows use it unless $BUI_RENDERER is 'software'; nil means software only (D36).</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

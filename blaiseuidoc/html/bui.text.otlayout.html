@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.text.otlayout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.text.otlayout</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+OpenType layout basics (docs/text-design.adoc, &quot;Shaping&quot;).
+
+<p>GSUB: single (1), multiple (2), ligature (4) and chaining context (6, format 3) substitutions, through extension lookups (7), for the features ccmp, locl-free defaults, rlig and liga. GPOS: mark-to-base (4), mark-to-ligature (5, last component) and mark-to-mark (6) attachment, through extension lookups (9), for the features mark and mkmk. Pair kerning stays in bui.text.font.
+
+<p>Lookup flags honour IgnoreBaseGlyphs, IgnoreLigatures, IgnoreMarks and the mark attachment type from GDEF; mark filtering sets are ignored. Features are taken from every script (no script or language selection yet), and lookups run in lookup-list order as OpenType requires. Complex scripts (Arabic joining, Indic reordering) need the HarfBuzz plug-in (D20).</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.text.otlayout.TGlyphBuffer.html"><code>TGlyphBuffer</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.text.otlayout.TOtLayout.html"><code>TOtLayout</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.text.otlayout.html#OtLayoutOf">OtLayoutOf</a></strong>(AFace: <a href="bui.text.font.TFontFace.html">TFontFace</a>): <a href="bui.text.otlayout.TOtLayout.html">TOtLayout</a>;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.text.otlayout.html#TGlyphIds">TGlyphIds</a></strong> = array of <a href="bui.text.font.html#TGlyphId">TGlyphId</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.text.otlayout.html#TLookupIndices">TLookupIndices</a></strong> = array of Int32;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="OtLayoutOf"></span><code>function <strong>OtLayoutOf</strong>(AFace: <a href="bui.text.font.TFontFace.html">TFontFace</a>): <a href="bui.text.otlayout.TOtLayout.html">TOtLayout</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The layout tables of a face, parsed once and cached.</p>
+</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TGlyphIds"></span><code><strong>TGlyphIds</strong> = array of <a href="bui.text.font.html#TGlyphId">TGlyphId</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TLookupIndices"></span><code><strong>TLookupIndices</strong> = array of Int32;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

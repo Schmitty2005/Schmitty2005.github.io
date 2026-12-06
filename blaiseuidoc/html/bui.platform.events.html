@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform.events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.platform.events</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Input events delivered by a backend to the toolkit (docs/platform-design.adoc, &quot;Input events&quot;).
+
+<p>Pointer events are unified across mouse, pen and touch. Key events carry both the physical key (layout independent) and the logical key (under the current layout); text arrives separately as TTextInputEvent. Positions are logical window coordinates.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.events.TPointerEvent.html"><code>TPointerEvent</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.events.TWheelEvent.html"><code>TWheelEvent</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.events.TKeyEvent.html"><code>TKeyEvent</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.events.TTextInputEvent.html"><code>TTextInputEvent</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.events.html#PointerEvent">PointerEvent</a></strong>(APhase: <a href="bui.platform.events.html#TPointerPhase">TPointerPhase</a>; const APosition: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>): <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.events.html#KeyEvent">KeyEvent</a></strong>(APhase: <a href="bui.platform.events.html#TKeyPhase">TKeyPhase</a>; AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; const AKeyText: string = ''): <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.events.html#KeyEventMod">KeyEventMod</a></strong>(APhase: <a href="bui.platform.events.html#TKeyPhase">TKeyPhase</a>; AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; const AKeyText: string; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>): <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.events.html#KeyCodeName">KeyCodeName</a></strong>(AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>): string;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TPointerKind">TPointerKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TPointerPhase">TPointerPhase</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TMouseButton">TMouseButton</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TMouseButtons">TMouseButtons</a></strong> = set of <a href="bui.platform.events.html#TMouseButton">TMouseButton</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TModifier">TModifier</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TModifiers">TModifiers</a></strong> = set of <a href="bui.platform.events.html#TModifier">TModifier</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TWheelPhase">TWheelPhase</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TKeyCode">TKeyCode</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TKeyPhase">TKeyPhase</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.events.html#TTextInputKind">TTextInputKind</a></strong> = (...);</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="PointerEvent"></span><code>function <strong>PointerEvent</strong>(APhase: <a href="bui.platform.events.html#TPointerPhase">TPointerPhase</a>; const APosition: TPointF; AButton: <a href="bui.platform.events.html#TMouseButton">TMouseButton</a> = <a href="bui.platform.events.html#mbLeft">mbLeft</a>): <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="KeyEvent"></span><code>function <strong>KeyEvent</strong>(APhase: <a href="bui.platform.events.html#TKeyPhase">TKeyPhase</a>; AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; const AKeyText: string = ''): <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="KeyEventMod"></span><code>function <strong>KeyEventMod</strong>(APhase: <a href="bui.platform.events.html#TKeyPhase">TKeyPhase</a>; AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>; const AKeyText: string; AModifiers: <a href="bui.platform.events.html#TModifiers">TModifiers</a>): <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="KeyCodeName"></span><code>function <strong>KeyCodeName</strong>(AKey: <a href="bui.platform.events.html#TKeyCode">TKeyCode</a>): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TPointerKind"></span><code><strong>TPointerKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="pkMouse">pkMouse</span></li>
+<li>
+<span id="pkPen">pkPen</span></li>
+<li>
+<span id="pkTouch">pkTouch</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TPointerPhase"></span><code><strong>TPointerPhase</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="ppDown">ppDown</span></li>
+<li>
+<span id="ppMove">ppMove</span></li>
+<li>
+<span id="ppUp">ppUp</span></li>
+<li>
+<span id="ppCancel">ppCancel</span></li>
+<li>
+<span id="ppEnter">ppEnter</span></li>
+<li>
+<span id="ppLeave">ppLeave</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TMouseButton"></span><code><strong>TMouseButton</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="mbLeft">mbLeft</span></li>
+<li>
+<span id="mbRight">mbRight</span></li>
+<li>
+<span id="mbMiddle">mbMiddle</span></li>
+<li>
+<span id="mbBack">mbBack</span></li>
+<li>
+<span id="mbForward">mbForward</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TMouseButtons"></span><code><strong>TMouseButtons</strong> = set of <a href="bui.platform.events.html#TMouseButton">TMouseButton</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TModifier"></span><code><strong>TModifier</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="mdShift">mdShift</span></li>
+<li>
+<span id="mdControl">mdControl</span></li>
+<li>
+<span id="mdAlt">mdAlt</span></li>
+<li>
+<span id="mdSuper">mdSuper</span></li>
+<li>
+<span id="mdCapsLock">mdCapsLock</span></li>
+<li>
+<span id="mdNumLock">mdNumLock</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TModifiers"></span><code><strong>TModifiers</strong> = set of <a href="bui.platform.events.html#TModifier">TModifier</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWheelPhase"></span><code><strong>TWheelPhase</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="wpNone">wpNone</span></li>
+<li>
+<span id="wpBegan">wpBegan</span></li>
+<li>
+<span id="wpChanged">wpChanged</span></li>
+<li>
+<span id="wpEnded">wpEnded</span></li>
+<li>
+<span id="wpMomentum">wpMomentum</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TKeyCode"></span><code><strong>TKeyCode</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Logical keys. Printable keys report kcCharacter with the character in TKeyEvent.KeyText.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="kcUnknown">kcUnknown</span></li>
+<li>
+<span id="kcCharacter">kcCharacter</span></li>
+<li>
+<span id="kcEscape">kcEscape</span></li>
+<li>
+<span id="kcTab">kcTab</span></li>
+<li>
+<span id="kcBackspace">kcBackspace</span></li>
+<li>
+<span id="kcEnter">kcEnter</span></li>
+<li>
+<span id="kcSpace">kcSpace</span></li>
+<li>
+<span id="kcInsert">kcInsert</span></li>
+<li>
+<span id="kcDelete">kcDelete</span></li>
+<li>
+<span id="kcHome">kcHome</span></li>
+<li>
+<span id="kcEnd">kcEnd</span></li>
+<li>
+<span id="kcPageUp">kcPageUp</span></li>
+<li>
+<span id="kcPageDown">kcPageDown</span></li>
+<li>
+<span id="kcLeft">kcLeft</span></li>
+<li>
+<span id="kcRight">kcRight</span></li>
+<li>
+<span id="kcUp">kcUp</span></li>
+<li>
+<span id="kcDown">kcDown</span></li>
+<li>
+<span id="kcF1">kcF1</span></li>
+<li>
+<span id="kcF2">kcF2</span></li>
+<li>
+<span id="kcF3">kcF3</span></li>
+<li>
+<span id="kcF4">kcF4</span></li>
+<li>
+<span id="kcF5">kcF5</span></li>
+<li>
+<span id="kcF6">kcF6</span></li>
+<li>
+<span id="kcF7">kcF7</span></li>
+<li>
+<span id="kcF8">kcF8</span></li>
+<li>
+<span id="kcF9">kcF9</span></li>
+<li>
+<span id="kcF10">kcF10</span></li>
+<li>
+<span id="kcF11">kcF11</span></li>
+<li>
+<span id="kcF12">kcF12</span></li>
+<li>
+<span id="kcShift">kcShift</span></li>
+<li>
+<span id="kcControl">kcControl</span></li>
+<li>
+<span id="kcAlt">kcAlt</span></li>
+<li>
+<span id="kcSuper">kcSuper</span></li>
+<li>
+<span id="kcCapsLock">kcCapsLock</span></li>
+<li>
+<span id="kcNumLock">kcNumLock</span></li>
+<li>
+<span id="kcMenu">kcMenu</span></li>
+<li>
+<span id="kcPrintScreen">kcPrintScreen</span></li>
+<li>
+<span id="kcPause">kcPause</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TKeyPhase"></span><code><strong>TKeyPhase</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="kpDown">kpDown</span></li>
+<li>
+<span id="kpUp">kpUp</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTextInputKind"></span><code><strong>TTextInputKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="tiCommit">tiCommit</span></li>
+<li>
+<span id="tiComposition">tiComposition</span></li>
+</ul>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

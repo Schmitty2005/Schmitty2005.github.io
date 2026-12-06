@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.types</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.toolkit.types</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constants</a></div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Value types shared by the toolkit: layout constraints and parameters (docs/layout-design.adoc, D13) and the semantic node every widget fills in (docs/accessibility-design.adoc, D14).</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.toolkit.types.TSizeConstraints.html"><code>TSizeConstraints</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.toolkit.types.TLayoutParams.html"><code>TLayoutParams</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.types.TSemanticNode.html"><code>TSemanticNode</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.html#SemanticRoleName">SemanticRoleName</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): string;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TAlign">TAlign</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticState">TSemanticState</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticStates">TSemanticStates</a></strong> = set of <a href="bui.toolkit.types.html#TSemanticState">TSemanticState</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticActions">TSemanticActions</a></strong> = set of <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#TSemanticActionProc">TSemanticActionProc</a></strong> = reference to function(AAction: <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>): Boolean;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Constants"></span><h3 class="summary">Constants</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.html#Unbounded">Unbounded</a></strong> = 1.0e30;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SemanticRoleName"></span><code>function <strong>SemanticRoleName</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TAlign"></span><code><strong>TAlign</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="alStart">alStart</span></li>
+<li>
+<span id="alCentre">alCentre</span></li>
+<li>
+<span id="alEnd">alEnd</span></li>
+<li>
+<span id="alStretch">alStretch</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticRole"></span><code><strong>TSemanticRole</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="srNone">srNone</span></li>
+<li>
+<span id="srWindow">srWindow</span></li>
+<li>
+<span id="srDialog">srDialog</span></li>
+<li>
+<span id="srGroup">srGroup</span></li>
+<li>
+<span id="srButton">srButton</span></li>
+<li>
+<span id="srCheckBox">srCheckBox</span></li>
+<li>
+<span id="srRadioButton">srRadioButton</span></li>
+<li>
+<span id="srToggleButton">srToggleButton</span></li>
+<li>
+<span id="srTextField">srTextField</span></li>
+<li>
+<span id="srMultiLineText">srMultiLineText</span></li>
+<li>
+<span id="srLabel">srLabel</span></li>
+<li>
+<span id="srLink">srLink</span></li>
+<li>
+<span id="srImage">srImage</span></li>
+<li>
+<span id="srSlider">srSlider</span></li>
+<li>
+<span id="srSpinButton">srSpinButton</span></li>
+<li>
+<span id="srProgressBar">srProgressBar</span></li>
+<li>
+<span id="srScrollBar">srScrollBar</span></li>
+<li>
+<span id="srComboBox">srComboBox</span></li>
+<li>
+<span id="srList">srList</span></li>
+<li>
+<span id="srListItem">srListItem</span></li>
+<li>
+<span id="srTree">srTree</span></li>
+<li>
+<span id="srTreeItem">srTreeItem</span></li>
+<li>
+<span id="srTable">srTable</span></li>
+<li>
+<span id="srRow">srRow</span></li>
+<li>
+<span id="srCell">srCell</span></li>
+<li>
+<span id="srColumnHeader">srColumnHeader</span></li>
+<li>
+<span id="srTabList">srTabList</span></li>
+<li>
+<span id="srTab">srTab</span></li>
+<li>
+<span id="srTabPanel">srTabPanel</span></li>
+<li>
+<span id="srMenuBar">srMenuBar</span></li>
+<li>
+<span id="srMenu">srMenu</span></li>
+<li>
+<span id="srMenuItem">srMenuItem</span></li>
+<li>
+<span id="srToolBar">srToolBar</span></li>
+<li>
+<span id="srStatusBar">srStatusBar</span></li>
+<li>
+<span id="srTooltip">srTooltip</span></li>
+<li>
+<span id="srSeparator">srSeparator</span></li>
+<li>
+<span id="srAlert">srAlert</span></li>
+<li>
+<span id="srScrollArea">srScrollArea</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticState"></span><code><strong>TSemanticState</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="ssFocused">ssFocused</span></li>
+<li>
+<span id="ssFocusable">ssFocusable</span></li>
+<li>
+<span id="ssSelected">ssSelected</span></li>
+<li>
+<span id="ssChecked">ssChecked</span></li>
+<li>
+<span id="ssMixed">ssMixed</span></li>
+<li>
+<span id="ssExpanded">ssExpanded</span></li>
+<li>
+<span id="ssCollapsed">ssCollapsed</span></li>
+<li>
+<span id="ssDisabled">ssDisabled</span></li>
+<li>
+<span id="ssReadOnly">ssReadOnly</span></li>
+<li>
+<span id="ssRequired">ssRequired</span></li>
+<li>
+<span id="ssInvalid">ssInvalid</span></li>
+<li>
+<span id="ssBusy">ssBusy</span></li>
+<li>
+<span id="ssModal">ssModal</span></li>
+<li>
+<span id="ssOffscreen">ssOffscreen</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticStates"></span><code><strong>TSemanticStates</strong> = set of <a href="bui.toolkit.types.html#TSemanticState">TSemanticState</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticAction"></span><code><strong>TSemanticAction</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="saPress">saPress</span></li>
+<li>
+<span id="saToggle">saToggle</span></li>
+<li>
+<span id="saIncrement">saIncrement</span></li>
+<li>
+<span id="saDecrement">saDecrement</span></li>
+<li>
+<span id="saExpand">saExpand</span></li>
+<li>
+<span id="saCollapse">saCollapse</span></li>
+<li>
+<span id="saScrollIntoView">saScrollIntoView</span></li>
+<li>
+<span id="saShowMenu">saShowMenu</span></li>
+<li>
+<span id="saFocus">saFocus</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticActions"></span><code><strong>TSemanticActions</strong> = set of <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSemanticActionProc"></span><code><strong>TSemanticActionProc</strong> = reference to function(AAction: <a href="bui.toolkit.types.html#TSemanticAction">TSemanticAction</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A node of the semantic (accessibility) tree. Widgets fill one in Describe; the window links them into a tree.</p>
+</td></tr>
+</table>
+<h3 class="detail">Constants</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="Unbounded"></span><code><strong>Unbounded</strong> = 1.0e30;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Effectively unbounded: larger than any window, small enough to add.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

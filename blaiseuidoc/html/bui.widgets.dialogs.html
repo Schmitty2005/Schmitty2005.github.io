@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.dialogs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.widgets.dialogs</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Dialogs (M7): message, input, file, colour and font dialogs.
+
+<p>A dialog is a modal popup inside its window (D28) and reports its result through a callback, so no nested event loop is needed; the experimental fibre-based ExecModal (D26) can wrap these later. Enter activates the default button and Escape cancels. The file dialog is toolkit-drawn (the platforms' native file choosers, through the XDG portal and NSOpenPanel, are a later option).</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TDialog.html"><code>TDialog</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TInputDialog.html"><code>TInputDialog</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TFileEntry.html"><code>TFileEntry</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TFileFilter.html"><code>TFileFilter</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TFileDialog.html"><code>TFileDialog</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.THsvPicker.html"><code>THsvPicker</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TColourDialog.html"><code>TColourDialog</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TFontPreview.html"><code>TFontPreview</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.dialogs.TFontDialog.html"><code>TFontDialog</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#ShowMessage">ShowMessage</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const ATitle, AText: string; AButtons: <a href="bui.widgets.dialogs.html#TDialogButtons">TDialogButtons</a>; AOnResult: <a href="bui.widgets.dialogs.html#TDialogResultProc">TDialogResultProc</a>): <a href="bui.widgets.dialogs.TDialog.html">TDialog</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#InputQuery">InputQuery</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const ATitle, APrompt, ADefault: string; AOnDone: <a href="bui.widgets.dialogs.html#TInputDoneProc">TInputDoneProc</a>): <a href="bui.widgets.dialogs.TInputDialog.html">TInputDialog</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#ShowFileDialog">ShowFileDialog</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; AMode: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a>; const ATitle, ADirectory, AFilter: string; AOnDone: <a href="bui.widgets.dialogs.html#TFileDoneProc">TFileDoneProc</a>): <a href="bui.widgets.dialogs.TFileDialog.html">TFileDialog</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#FormatFileSize">FormatFileSize</a></strong>(ABytes: Int64): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#FormatFileTime">FormatFileTime</a></strong>(AMillis: Int64; AOffsetSeconds: Int): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#ShowColourDialog">ShowColourDialog</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const AInitial: TColor; AOnDone: <a href="bui.widgets.dialogs.html#TColourDoneProc">TColourDoneProc</a>): <a href="bui.widgets.dialogs.TColourDialog.html">TColourDialog</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#ShowFontDialog">ShowFontDialog</a></strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; AOnDone: <a href="bui.widgets.dialogs.html#TFontDoneProc">TFontDoneProc</a>): <a href="bui.widgets.dialogs.TFontDialog.html">TFontDialog</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#HsvToColour">HsvToColour</a></strong>(AHue, ASat, AVal: Float64): TColor;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.dialogs.html#ColourToHsv">ColourToHsv</a></strong>(const C: TColor; out AHue, ASat, AVal: Float64);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#ColourToHex">ColourToHex</a></strong>(const C: TColor): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.widgets.dialogs.html#TryHexToColour">TryHexToColour</a></strong>(const S: string; out C: TColor): Boolean;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TDialogResult">TDialogResult</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TDialogButton">TDialogButton</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TDialogButtons">TDialogButtons</a></strong> = set of <a href="bui.widgets.dialogs.html#TDialogButton">TDialogButton</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TDialogResultProc">TDialogResultProc</a></strong> = reference to procedure(AResult: <a href="bui.widgets.dialogs.html#TDialogResult">TDialogResult</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TInputDoneProc">TInputDoneProc</a></strong> = reference to procedure(AOk: Boolean; const AText: string);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TFileDoneProc">TFileDoneProc</a></strong> = reference to procedure(AOk: Boolean; const APath: string);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TColourDoneProc">TColourDoneProc</a></strong> = reference to procedure(AOk: Boolean; const AColour: TColor);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TFontDoneProc">TFontDoneProc</a></strong> = reference to procedure(AOk: Boolean; AFont: <a href="bui.text.layout.TFont.html">TFont</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TFileViewMode">TFileViewMode</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.dialogs.html#TTrashFunc">TTrashFunc</a></strong> = reference to function(const APath: string): Boolean;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowMessage"></span><code>function <strong>ShowMessage</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const ATitle, AText: string; AButtons: <a href="bui.widgets.dialogs.html#TDialogButtons">TDialogButtons</a>; AOnResult: <a href="bui.widgets.dialogs.html#TDialogResultProc">TDialogResultProc</a>): <a href="bui.widgets.dialogs.TDialog.html">TDialog</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="InputQuery"></span><code>function <strong>InputQuery</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const ATitle, APrompt, ADefault: string; AOnDone: <a href="bui.widgets.dialogs.html#TInputDoneProc">TInputDoneProc</a>): <a href="bui.widgets.dialogs.TInputDialog.html">TInputDialog</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowFileDialog"></span><code>function <strong>ShowFileDialog</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; AMode: <a href="bui.widgets.dialogs.html#TFileDialogMode">TFileDialogMode</a>; const ATitle, ADirectory, AFilter: string; AOnDone: <a href="bui.widgets.dialogs.html#TFileDoneProc">TFileDoneProc</a>): <a href="bui.widgets.dialogs.TFileDialog.html">TFileDialog</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="FormatFileSize"></span><code>function <strong>FormatFileSize</strong>(ABytes: Int64): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A file's size as a file dialog shows it: '361 bytes', '1.72 KiB', '3.10 MiB'.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="FormatFileTime"></span><code>function <strong>FormatFileTime</strong>(AMillis: Int64; AOffsetSeconds: Int): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A time (milliseconds since the Unix epoch) as 'dd/mm/yyyy hh:nn', AOffset seconds east of UTC.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowColourDialog"></span><code>function <strong>ShowColourDialog</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; const AInitial: TColor; AOnDone: <a href="bui.widgets.dialogs.html#TColourDoneProc">TColourDoneProc</a>): <a href="bui.widgets.dialogs.TColourDialog.html">TColourDialog</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ShowFontDialog"></span><code>function <strong>ShowFontDialog</strong>(AWindow: <a href="bui.toolkit.widget.TWindow.html">TWindow</a>; AOnDone: <a href="bui.widgets.dialogs.html#TFontDoneProc">TFontDoneProc</a>): <a href="bui.widgets.dialogs.TFontDialog.html">TFontDialog</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="HsvToColour"></span><code>function <strong>HsvToColour</strong>(AHue, ASat, AVal: Float64): TColor;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+HSV (hue in degrees, saturation and value 0..1) to an opaque colour and back; deterministic arithmetic only.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ColourToHsv"></span><code>procedure <strong>ColourToHsv</strong>(const C: TColor; out AHue, ASat, AVal: Float64);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="ColourToHex"></span><code>function <strong>ColourToHex</strong>(const C: TColor): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TryHexToColour"></span><code>function <strong>TryHexToColour</strong>(const S: string; out C: TColor): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDialogResult"></span><code><strong>TDialogResult</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+drApply (an Apply button) is reported without closing the dialog.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="drNone">drNone</span></li>
+<li>
+<span id="drOK">drOK</span></li>
+<li>
+<span id="drCancel">drCancel</span></li>
+<li>
+<span id="drYes">drYes</span></li>
+<li>
+<span id="drNo">drNo</span></li>
+<li>
+<span id="drApply">drApply</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDialogButton"></span><code><strong>TDialogButton</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="dbOK">dbOK</span></li>
+<li>
+<span id="dbCancel">dbCancel</span></li>
+<li>
+<span id="dbYes">dbYes</span></li>
+<li>
+<span id="dbNo">dbNo</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDialogButtons"></span><code><strong>TDialogButtons</strong> = set of <a href="bui.widgets.dialogs.html#TDialogButton">TDialogButton</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TDialogResultProc"></span><code><strong>TDialogResultProc</strong> = reference to procedure(AResult: <a href="bui.widgets.dialogs.html#TDialogResult">TDialogResult</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TInputDoneProc"></span><code><strong>TInputDoneProc</strong> = reference to procedure(AOk: Boolean; const AText: string);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TFileDoneProc"></span><code><strong>TFileDoneProc</strong> = reference to procedure(AOk: Boolean; const APath: string);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TColourDoneProc"></span><code><strong>TColourDoneProc</strong> = reference to procedure(AOk: Boolean; const AColour: TColor);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TFontDoneProc"></span><code><strong>TFontDoneProc</strong> = reference to procedure(AOk: Boolean; AFont: <a href="bui.text.layout.TFont.html">TFont</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TFileDialogMode"></span><code><strong>TFileDialogMode</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+fdFolder chooses a folder: only folders are listed, and Choose gives the one selected, or else the one shown.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="fdOpen">fdOpen</span></li>
+<li>
+<span id="fdSave">fdSave</span></li>
+<li>
+<span id="fdFolder">fdFolder</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TFileViewMode"></span><code><strong>TFileViewMode</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+How the file dialog shows the folder: a table with the size, kind and date of each entry, or a grid of icons.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="fvDetails">fvDetails</span></li>
+<li>
+<span id="fvIcons">fvIcons</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTrashFunc"></span><code><strong>TTrashFunc</strong> = reference to function(const APath: string): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Moves APath to the trash; False when it cannot.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

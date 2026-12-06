@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.codeedit: Class TTextDocument</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TTextDocument"></span><h1 class="cio">Class TTextDocument</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.widgets.codeedit.html">bui.widgets.codeedit</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TTextDocument = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<p>
+The text of a code editor, apart from any view of it: lines (LF line breaks; a CR before an LF is dropped on the way in), edits with version numbers, operation-based undo with grouping, and a change signal giving each edit's range so views keep their carets, caches and decorations in step. Several TCodeEditor views can show one document. Lines are kept as a list; the storage is private, so a piece table can replace it when large files need one.</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TTextDocument</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.widgets.codeedit.TTextDocument.html#Changed">Changed</a></strong>: TSignal&lt;<a href="bui.widgets.codeedit.TTextChange.html">TTextChange</a>&gt;;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.widgets.codeedit.TTextDocument.html#Create">Create</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#LineCount">LineCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#Line">Line</a></strong>(AIndex: Int): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#TextRange">TextRange</a></strong>(const A, B: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): string;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#Clamp">Clamp</a></strong>(const P: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#Replace">Replace</a></strong>(const A, B: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; const AText: string; const ACaretBefore: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; AMerge: Boolean): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#CanUndo">CanUndo</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#CanRedo">CanRedo</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#Undo">Undo</a></strong>(out ACaret: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): Boolean;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.widgets.codeedit.TTextDocument.html#Redo">Redo</a></strong>(out ACaret: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.codeedit.TTextDocument.html#BreakMerge">BreakMerge</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.codeedit.TTextDocument.html#BeginGroup">BeginGroup</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.widgets.codeedit.TTextDocument.html#EndGroup">EndGroup</a></strong>();</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.codeedit.TTextDocument.html#Text">Text</a></strong>: string read GetText write SetText;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.widgets.codeedit.TTextDocument.html#Version">Version</a></strong>: Int64 read FVersion;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Changed"></span><code><strong>Changed</strong>: TSignal&lt;<a href="bui.widgets.codeedit.TTextChange.html">TTextChange</a>&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="LineCount"></span><code>function <strong>LineCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Line"></span><code>function <strong>Line</strong>(AIndex: Int): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TextRange"></span><code>function <strong>TextRange</strong>(const A, B: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Clamp"></span><code>function <strong>Clamp</strong>(const P: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+P moved into the text: a line that exists, a column within it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Replace"></span><code>function <strong>Replace</strong>(const A, B: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; const AText: string; const ACaretBefore: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>; AMerge: Boolean): <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Replace the text from A to B (A &lt;= B) with AText, as one undoable edit (or part of the open group); the end of the inserted text is returned. ACaretBefore is where undo puts the caret back. With AMerge, an edit joins the previous one when that was merged too, as typing does, until BreakMerge or an unmerged edit.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CanUndo"></span><code>function <strong>CanUndo</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CanRedo"></span><code>function <strong>CanRedo</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Undo"></span><code>function <strong>Undo</strong>(out ACaret: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Undo the last step; ACaret gets the caret from before it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Redo"></span><code>function <strong>Redo</strong>(out ACaret: <a href="bui.widgets.codeedit.TCodePos.html">TCodePos</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Redo the last undone step; ACaret gets the caret from after it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BreakMerge"></span><code>procedure <strong>BreakMerge</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BeginGroup"></span><code>procedure <strong>BeginGroup</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Edits between BeginGroup and EndGroup undo as one step (nestable).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="EndGroup"></span><code>procedure <strong>EndGroup</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Text"></span><code>property <strong>Text</strong>: string read GetText write SetText;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The whole text; assigning it clears the undo history.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Version"></span><code>property <strong>Version</strong>: Int64 read FVersion;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Increases with every change.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

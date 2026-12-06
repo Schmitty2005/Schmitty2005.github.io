@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.widgets.views</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.widgets.views</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section">Functions and Procedures</div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Model/view (docs/widget-model-design.adoc, &quot;Model/view&quot;): models, a shared selection model, and the virtualised TListView, TTreeView and TTableView.
+
+<p>Views create no widget per item: TRowView lays out fixed-height rows, paints only the visible ones, scrolls (wheel, keyboard, scroll bar drag), selects (click, Shift and Ctrl/Cmd click, keyboard) and reports visible rows as virtual semantic nodes. Models signal changes with TModelChange; views reset their caches on any change.
+
+<p>Lists and tables use model interfaces (IListModel, ITableModel); trees use a concrete item tree (TTreeItem), which covers the common cases with less ceremony. Sorting is a view-side row order (TTableView sorts by a column when its header is clicked); proxy models come later.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.widgets.views.TModelChange.html"><code>TModelChange</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.widgets.views.IListModel.html"><code>IListModel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TStringListModel.html"><code>TStringListModel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.widgets.views.ITableModel.html"><code>ITableModel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TStringTableModel.html"><code>TStringTableModel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TTreeItem.html"><code>TTreeItem</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TSelectionModel.html"><code>TSelectionModel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TRowView.html"><code>TRowView</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TListView.html"><code>TListView</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TTreeView.html"><code>TTreeView</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.widgets.views.TTableView.html"><code>TTableView</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.views.html#TModelChangeKind">TModelChangeKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.views.html#TSelectionMode">TSelectionMode</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.views.html#TRowDragSource">TRowDragSource</a></strong> = reference to function(ARow: Int): <a href="bui.toolkit.widget.TDragData.html">TDragData</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.widgets.views.html#TCellSortKey">TCellSortKey</a></strong> = reference to function(ARow, AColumn: Int): string;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.widgets.views.html#TCellIcon">TCellIcon</a></strong> = reference to function(ARow, AColumn: Int): THvifIcon;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TModelChangeKind"></span><code><strong>TModelChangeKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="mcReset">mcReset</span></li>
+<li>
+<span id="mcInserted">mcInserted</span></li>
+<li>
+<span id="mcRemoved">mcRemoved</span></li>
+<li>
+<span id="mcUpdated">mcUpdated</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSelectionMode"></span><code><strong>TSelectionMode</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="smSingle">smSingle</span></li>
+<li>
+<span id="smMulti">smMulti</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TRowDragSource"></span><code><strong>TRowDragSource</strong> = reference to function(ARow: Int): <a href="bui.toolkit.widget.TDragData.html">TDragData</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Makes what a row carries when it is dragged (TRowView.DragSource); nil for a row that does not drag.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCellSortKey"></span><code><strong>TCellSortKey</strong> = reference to function(ARow, AColumn: Int): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The text a column is ordered by for a model row, when it is not the cell's own (a size shown as 2.0 MiB, ordered by its byte count).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCellIcon"></span><code><strong>TCellIcon</strong> = reference to function(ARow, AColumn: Int): THvifIcon;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The icon drawn before a cell's text, for a model row; nil for none.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.types: Record TSizeConstraints</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TSizeConstraints"></span><h1 class="cio">Record TSizeConstraints</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Hierarchy</div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section">Properties</div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.toolkit.types.html">bui.toolkit.types</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TSizeConstraints = record</code></p>
+<h2 class="description">Description</h2>
+&nbsp;<h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.TSizeConstraints.html#MinWidth">MinWidth</a></strong>: Float32;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.TSizeConstraints.html#MaxWidth">MaxWidth</a></strong>: Float32;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.TSizeConstraints.html#MinHeight">MinHeight</a></strong>: Float32; static function Create ( AMinW , AMaxW , AMinH , AMaxH : Float32 ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Tight ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Loose ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Unconstrained ( ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.types.TSizeConstraints.html#MaxHeight">MaxHeight</a></strong>: Float32; static function Create ( AMinW , AMaxW , AMinH , AMaxH : Float32 ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Tight ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Loose ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Unconstrained ( ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.TSizeConstraints.html#Constrain">Constrain</a></strong>(const S: TSizeF): TSizeF;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.TSizeConstraints.html#Loosen">Loosen</a></strong>(): <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.TSizeConstraints.html#Deflate">Deflate</a></strong>(AHorizontal, AVertical: Float32): <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.TSizeConstraints.html#IsTight">IsTight</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.types.TSizeConstraints.html#Equals">Equals</a></strong>(const C: <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>): Boolean;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MinWidth"></span><code><strong>MinWidth</strong>: Float32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MaxWidth"></span><code><strong>MaxWidth</strong>: Float32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MinHeight"></span><code><strong>MinHeight</strong>: Float32; static function Create ( AMinW , AMaxW , AMinH , AMaxH : Float32 ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Tight ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Loose ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Unconstrained ( ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="MaxHeight"></span><code><strong>MaxHeight</strong>: Float32; static function Create ( AMinW , AMaxW , AMinH , AMaxH : Float32 ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Tight ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Loose ( const S : TSizeF ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>; static function Unconstrained ( ) : <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Constrain"></span><code>function <strong>Constrain</strong>(const S: TSizeF): TSizeF;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Loosen"></span><code>function <strong>Loosen</strong>(): <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Deflate"></span><code>function <strong>Deflate</strong>(AHorizontal, AVertical: Float32): <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsTight"></span><code>function <strong>IsTight</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Equals"></span><code>function <strong>Equals</strong>(const C: <a href="bui.toolkit.types.TSizeConstraints.html">TSizeConstraints</a>): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

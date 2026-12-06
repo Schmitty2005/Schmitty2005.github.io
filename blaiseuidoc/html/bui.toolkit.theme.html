@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.theme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.toolkit.theme</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Theming (docs/widget-model-design.adoc, D12).
+
+<p>A theme is data: colour roles, metrics and text styles, each with light and dark values, plus overrides per style class ('primary', 'danger', 'flat'). Widgets ask by role and state; they never hard-code colours. Painters for standard parts (button face, focus ring, check mark) live here too, so a new look is a new set of tokens, or a few new painters, not a subclass per widget.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.toolkit.theme.TMenuRowPaint.html"><code>TMenuRowPaint</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.theme.TTheme.html"><code>TTheme</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.theme.html#CurrentTheme">CurrentTheme</a></strong>(): <a href="bui.toolkit.theme.TTheme.html">TTheme</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.theme.html#SetCurrentTheme">SetCurrentTheme</a></strong>(ATheme: <a href="bui.toolkit.theme.TTheme.html">TTheme</a>);</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TColorRole">TColorRole</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TMetric">TMetric</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TTextStyle">TTextStyle</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TWidgetState">TWidgetState</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TWidgetStates">TWidgetStates</a></strong> = set of <a href="bui.toolkit.theme.html#TWidgetState">TWidgetState</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TBarKind">TBarKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.theme.html#TSortIndicator">TSortIndicator</a></strong> = (...);</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="CurrentTheme"></span><code>function <strong>CurrentTheme</strong>(): <a href="bui.toolkit.theme.TTheme.html">TTheme</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The application-wide theme (created on first use).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SetCurrentTheme"></span><code>procedure <strong>SetCurrentTheme</strong>(ATheme: <a href="bui.toolkit.theme.TTheme.html">TTheme</a>);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TColorRole"></span><code><strong>TColorRole</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="crWindow">crWindow</span></li>
+<li>
+<span id="crSurface">crSurface</span></li>
+<li>
+<span id="crSurfaceRaised">crSurfaceRaised</span></li>
+<li>
+<span id="crText">crText</span></li>
+<li>
+<span id="crTextSecondary">crTextSecondary</span></li>
+<li>
+<span id="crTextDisabled">crTextDisabled</span></li>
+<li>
+<span id="crAccent">crAccent</span></li>
+<li>
+<span id="crOnAccent">crOnAccent</span></li>
+<li>
+<span id="crBorder">crBorder</span></li>
+<li>
+<span id="crBorderStrong">crBorderStrong</span></li>
+<li>
+<span id="crFocusRing">crFocusRing</span></li>
+<li>
+<span id="crSelection">crSelection</span></li>
+<li>
+<span id="crSelectionText">crSelectionText</span></li>
+<li>
+<span id="crError">crError</span></li>
+<li>
+<span id="crWarning">crWarning</span></li>
+<li>
+<span id="crSuccess">crSuccess</span></li>
+<li>
+<span id="crLink">crLink</span></li>
+<li>
+<span id="crShadow">crShadow</span></li>
+<li>
+<span id="crControl">crControl</span></li>
+<li>
+<span id="crControlHover">crControlHover</span></li>
+<li>
+<span id="crControlPressed">crControlPressed</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TMetric"></span><code><strong>TMetric</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="mtControlHeight">mtControlHeight</span></li>
+<li>
+<span id="mtCornerRadius">mtCornerRadius</span></li>
+<li>
+<span id="mtBorderWidth">mtBorderWidth</span></li>
+<li>
+<span id="mtFocusRingWidth">mtFocusRingWidth</span></li>
+<li>
+<span id="mtPadding">mtPadding</span></li>
+<li>
+<span id="mtSpacing">mtSpacing</span></li>
+<li>
+<span id="mtScrollBarWidth">mtScrollBarWidth</span></li>
+<li>
+<span id="mtIconSize">mtIconSize</span></li>
+<li>
+<span id="mtCheckSize">mtCheckSize</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTextStyle"></span><code><strong>TTextStyle</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="tsBody">tsBody</span></li>
+<li>
+<span id="tsBodyStrong">tsBodyStrong</span></li>
+<li>
+<span id="tsCaption">tsCaption</span></li>
+<li>
+<span id="tsHeading1">tsHeading1</span></li>
+<li>
+<span id="tsHeading2">tsHeading2</span></li>
+<li>
+<span id="tsHeading3">tsHeading3</span></li>
+<li>
+<span id="tsMonospace">tsMonospace</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWidgetState"></span><code><strong>TWidgetState</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="wsHover">wsHover</span></li>
+<li>
+<span id="wsPressed">wsPressed</span></li>
+<li>
+<span id="wsFocused">wsFocused</span></li>
+<li>
+<span id="wsFocusVisible">wsFocusVisible</span></li>
+<li>
+<span id="wsDisabled">wsDisabled</span></li>
+<li>
+<span id="wsChecked">wsChecked</span></li>
+<li>
+<span id="wsSelected">wsSelected</span></li>
+<li>
+<span id="wsInvalid">wsInvalid</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWidgetStates"></span><code><strong>TWidgetStates</strong> = set of <a href="bui.toolkit.theme.html#TWidgetState">TWidgetState</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TBarKind"></span><code><strong>TBarKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Which bar PaintBar draws; it decides the edge that carries the border.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="bkToolBar">bkToolBar</span></li>
+<li>
+<span id="bkMenuBar">bkMenuBar</span></li>
+<li>
+<span id="bkStatusBar">bkStatusBar</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TSortIndicator"></span><code><strong>TSortIndicator</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+A table column's sort indicator.</p>
+<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="siNone">siNone</span></li>
+<li>
+<span id="siAscending">siAscending</span></li>
+<li>
+<span id="siDescending">siDescending</span></li>
+</ul>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

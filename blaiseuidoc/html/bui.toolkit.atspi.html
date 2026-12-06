@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.atspi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.toolkit.atspi</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section">Types</div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constants</a></div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+The AT-SPI2 bridge (docs/accessibility-design.adoc, &quot;Platform bridges&quot;): exposes the semantic trees of an application's windows to Orca and other assistive technology on Linux and FreeBSD, over D-Bus.
+
+<p>* Bus: the accessibility bus address comes from org.a11y.Bus.GetAddress on the session bus; BUI_ATSPI_BUS_ADDRESS overrides it (tests use a private bus). The application embeds itself in the registry (org.a11y.atspi.Socket.Embed); without a registry (no at-spi2-core) it still answers queries. * Objects: /org/a11y/atspi/accessible/root is the application; each semantic node gets a path from a stable key (its widget, or for virtual nodes its parent and position), kept while the node exists. * Interfaces: Accessible, Application, Component (window coordinates), Action (the node's semantic actions), Value (numeric values) and Text (whole text, caret not yet) plus org.freedesktop.DBus.Properties. * Events: focus changes are announced as Object:StateChanged:focused and Focus:Focus; name and value changes as Object:PropertyChange. * The bridge is polled from a 50 ms timer on the toolkit's loop (Pump), so it works with every backend.
+
+<p>Not yet: Selection, Table, EditableText, relation sets, and screen coordinates (Wayland does not reveal window positions).</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.atspi.TAtspiObject.html"><code>TAtspiObject</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.atspi.TAtspiBridge.html"><code>TAtspiBridge</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.atspi.html#AccessibilityBusAddress">AccessibilityBusAddress</a></strong>(): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.atspi.html#AccessibilityEnabled">AccessibilityEnabled</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.atspi.html#StartAccessibility">StartAccessibility</a></strong>(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>): <a href="bui.toolkit.atspi.TAtspiBridge.html">TAtspiBridge</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.atspi.html#AtspiRole">AtspiRole</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): UInt32;</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.atspi.html#AtspiRoleName">AtspiRoleName</a></strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): string;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Constants"></span><h3 class="summary">Constants</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.atspi.html#AtspiRootPath">AtspiRootPath</a></strong> = '/org/a11y/atspi/accessible/root';</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.toolkit.atspi.html#AtspiPathPrefix">AtspiPathPrefix</a></strong> = '/org/a11y/atspi/accessible/';</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.atspi.html#AtspiNullPath">AtspiNullPath</a></strong> = '/org/a11y/atspi/null';</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AccessibilityBusAddress"></span><code>function <strong>AccessibilityBusAddress</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The accessibility bus address, or '' when there is none.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AccessibilityEnabled"></span><code>function <strong>AccessibilityEnabled</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Whether the desktop asks for accessibility (org.a11y.Status.IsEnabled), or BUI_ATSPI=1 forces it.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="StartAccessibility"></span><code>function <strong>StartAccessibility</strong>(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>): <a href="bui.toolkit.atspi.TAtspiBridge.html">TAtspiBridge</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Start a polling bridge for AApp when accessibility is enabled; nil when not (or when there is no bus).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AtspiRole"></span><code>function <strong>AtspiRole</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): UInt32;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+AT-SPI role numbers and role names.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AtspiRoleName"></span><code>function <strong>AtspiRoleName</strong>(ARole: <a href="bui.toolkit.types.html#TSemanticRole">TSemanticRole</a>): string;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Constants</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AtspiRootPath"></span><code><strong>AtspiRootPath</strong> = '/org/a11y/atspi/accessible/root';</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AtspiPathPrefix"></span><code><strong>AtspiPathPrefix</strong> = '/org/a11y/atspi/accessible/';</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="AtspiNullPath"></span><code><strong>AtspiNullPath</strong> = '/org/a11y/atspi/null';</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.tasks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.toolkit.tasks</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+Background work (docs/platform-design.adoc, &quot;Background work&quot;).
+
+<p>TBackgroundTask&lt;T&gt; carries over fpGUI's TfpgAsyncTask, and does what Swing calls a SwingWorker: AWork runs on a thread of its own, and everything it reports reaches the UI thread through IPlatform.InvokeLater, as signals:
+
+<p>Task := TBackgroundTask&lt;string&gt;.Run(App.Platform, function(ACtx: TTaskContext): string begin ACtx.Report('Downloading…', 0, 10); // worker thread Result := Fetch(Url); // checks ACtx.Cancelled() end); Task.Progress.Connect(...); // UI thread Task.Succeeded.Connect(...); // UI thread, with the result Task.Failed.Connect(...); // UI thread, with the error Task.Finished.Connect(...); // UI thread, either way
+
+<p>Connecting right after Run is safe: nothing is delivered before the UI thread returns to its event loop.
+
+<p>Rules for the work: touch no widget, and share nothing it changes with the UI thread; hand it its own copies of what it needs, and send back new values. Reference counting is atomic, so objects and strings may cross threads; changing one from both sides is not safe.
+
+<p>Progress reported faster than the UI thread drains it is merged: the UI sees the latest report, never a backlog. An exception escaping the work arrives as a TTaskError (its class name and message), since the exception object itself belongs to the worker's thread.
+
+<p>The task keeps itself, and its thread, alive until Finished has been delivered, so a caller need not hold it. The thread is released on the UI thread after it has finished, so releasing it never waits.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TTaskProgress.html"><code>TTaskProgress</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TTaskError.html"><code>TTaskError</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TTaskContext.html"><code>TTaskContext</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TTaskJob.html"><code>TTaskJob</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TTaskPool.html"><code>TTaskPool</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TPoolWorker.html"><code>TPoolWorker</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Class&nbsp;<a class="bold" href="bui.toolkit.tasks.TBackgroundTask.html"><code>TBackgroundTask</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.html#TaskWorkerCount">TaskWorkerCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.tasks.html#SetTaskWorkerIdleExit">SetTaskWorkerIdleExit</a></strong>(AMs: Int);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.tasks.html#SharedTaskPool">SharedTaskPool</a></strong>(): <a href="bui.toolkit.tasks.TTaskPool.html">TTaskPool</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.tasks.html#WaitForTasks">WaitForTasks</a></strong>();</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.toolkit.tasks.html#TTaskWork">TTaskWork</a></strong>&lt;T&gt; = reference to function(ACtx: <a href="bui.toolkit.tasks.TTaskContext.html">TTaskContext</a>): T;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TaskWorkerCount"></span><code>function <strong>TaskWorkerCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+How many worker threads there are (for tests).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SetTaskWorkerIdleExit"></span><code>procedure <strong>SetTaskWorkerIdleExit</strong>(AMs: Int);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+How long a worker waits for work before it ends (3 s; for tests).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="SharedTaskPool"></span><code>function <strong>SharedTaskPool</strong>(): <a href="bui.toolkit.tasks.TTaskPool.html">TTaskPool</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+The program's pool of task workers (public for the generic task class).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="WaitForTasks"></span><code>procedure <strong>WaitForTasks</strong>();</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Blocks until no task is waiting or running (their outcomes are still delivered by the event loop): for tests that check what a finished task has let go of.</p>
+</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTaskWork"></span><code><strong>TTaskWork</strong>&lt;T&gt; = reference to function(ACtx: <a href="bui.toolkit.tasks.TTaskContext.html">TTaskContext</a>): T;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

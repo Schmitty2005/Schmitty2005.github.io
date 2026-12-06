@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<h1 class="unit">Unit bui.platform</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section">Uses</div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, Interfaces, Objects and Records</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Functions and Procedures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section">Constants</div><div class="one_section">Variables</div></div>
+<span id="PasDoc-Description"></span><h2 class="description">Description</h2>
+<p>
+The backend contract (docs/platform-design.adoc, &quot;The backend contract&quot;).
+
+<p>A backend creates windows, presents pixel buffers and delivers input (G7). It knows nothing about widgets: the toolkit implements the sink interfaces and the backend calls them.
+
+<p>The interfaces are implemented by the headless backend (bui.platform.headless) and by each OS backend in its own module.</p>
+<span id="PasDoc-Uses"></span><h2 class="overview">Overview</h2>
+<span id="PasDoc-Classes"></span><h3 class="cio">Classes, Interfaces, Objects and Records</h3>
+<table class="classestable wide_list">
+<tr class="listheader">
+<th class="itemname">Name</th>
+<th class="itemdesc">Description</th>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.TWindowOptions.html"><code>TWindowOptions</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.TSystemSettings.html"><code>TSystemSettings</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.TScreenInfo.html"><code>TScreenInfo</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Record&nbsp;<a class="bold" href="bui.platform.TTextInputState.html"><code>TTextInputState</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformSurface.html"><code>IPlatformSurface</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformCursor.html"><code>IPlatformCursor</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformClipboard.html"><code>IPlatformClipboard</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformWindowSink.html"><code>IPlatformWindowSink</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformWindow.html"><code>IPlatformWindow</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatformAppSink.html"><code>IPlatformAppSink</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IWakeChannel.html"><code>IWakeChannel</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="bui.platform.IPlatform.html"><code>IPlatform</code></a></td>
+<td class="itemdesc">&nbsp;</td>
+</tr>
+</table>
+<span id="PasDoc-FuncsProcs"></span><h3 class="summary">Functions and Procedures</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code>function <strong><a href="bui.platform.html#DefaultWindowOptions">DefaultWindowOptions</a></strong>(const ATitle: string; AWidth, AHeight: Float32): <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code>function <strong><a href="bui.platform.html#DefaultSystemSettings">DefaultSystemSettings</a></strong>(): <a href="bui.platform.TSystemSettings.html">TSystemSettings</a>;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TWindowState">TWindowState</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TWindowEdge">TWindowEdge</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TWindowKind">TWindowKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TPlatformCapability">TPlatformCapability</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TPlatformCapabilities">TPlatformCapabilities</a></strong> = set of <a href="bui.platform.html#TPlatformCapability">TPlatformCapability</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TCursorShape">TCursorShape</a></strong> = (...);</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TClipboardKind">TClipboardKind</a></strong> = (...);</code></td>
+</tr>
+<tr class="list2">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TProc">TProc</a></strong> = reference to procedure();</code></td>
+</tr>
+<tr class="list">
+<td class="itemcode"><code><strong><a href="bui.platform.html#TTimerId">TTimerId</a></strong> = Int64;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Functions and Procedures</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="DefaultWindowOptions"></span><code>function <strong>DefaultWindowOptions</strong>(const ATitle: string; AWidth, AHeight: Float32): <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="DefaultSystemSettings"></span><code>function <strong>DefaultSystemSettings</strong>(): <a href="bui.platform.TSystemSettings.html">TSystemSettings</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<h3 class="detail">Types</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWindowState"></span><code><strong>TWindowState</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="wsNormal">wsNormal</span></li>
+<li>
+<span id="wsMinimised">wsMinimised</span></li>
+<li>
+<span id="wsMaximised">wsMaximised</span></li>
+<li>
+<span id="wsFullScreen">wsFullScreen</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWindowEdge"></span><code><strong>TWindowEdge</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="weLeft">weLeft</span></li>
+<li>
+<span id="weTop">weTop</span></li>
+<li>
+<span id="weRight">weRight</span></li>
+<li>
+<span id="weBottom">weBottom</span></li>
+<li>
+<span id="weTopLeft">weTopLeft</span></li>
+<li>
+<span id="weTopRight">weTopRight</span></li>
+<li>
+<span id="weBottomLeft">weBottomLeft</span></li>
+<li>
+<span id="weBottomRight">weBottomRight</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TWindowKind"></span><code><strong>TWindowKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="wkNormal">wkNormal</span></li>
+<li>
+<span id="wkDialog">wkDialog</span></li>
+<li>
+<span id="wkPopup">wkPopup</span></li>
+<li>
+<span id="wkTooltip">wkTooltip</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TPlatformCapability"></span><code><strong>TPlatformCapability</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="pcWindowPosition">pcWindowPosition</span></li>
+<li>
+<span id="pcServerDecorations">pcServerDecorations</span></li>
+<li>
+<span id="pcPrimarySelection">pcPrimarySelection</span></li>
+<li>
+<span id="pcGlobalMenuBar">pcGlobalMenuBar</span></li>
+<li>
+<span id="pcFractionalScale">pcFractionalScale</span></li>
+<li>
+<span id="pcTextInput">pcTextInput</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TPlatformCapabilities"></span><code><strong>TPlatformCapabilities</strong> = set of <a href="bui.platform.html#TPlatformCapability">TPlatformCapability</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TCursorShape"></span><code><strong>TCursorShape</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="csDefault">csDefault</span></li>
+<li>
+<span id="csText">csText</span></li>
+<li>
+<span id="csPointer">csPointer</span></li>
+<li>
+<span id="csCrosshair">csCrosshair</span></li>
+<li>
+<span id="csMove">csMove</span></li>
+<li>
+<span id="csNotAllowed">csNotAllowed</span></li>
+<li>
+<span id="csWait">csWait</span></li>
+<li>
+<span id="csResizeEW">csResizeEW</span></li>
+<li>
+<span id="csResizeNS">csResizeNS</span></li>
+<li>
+<span id="csResizeNESW">csResizeNESW</span></li>
+<li>
+<span id="csResizeNWSE">csResizeNWSE</span></li>
+<li>
+<span id="csGrab">csGrab</span></li>
+<li>
+<span id="csGrabbing">csGrabbing</span></li>
+<li>
+<span id="csHidden">csHidden</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TClipboardKind"></span><code><strong>TClipboardKind</strong> = (...);</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;<h6 class="description_section">Values</h6>
+<ul>
+<li>
+<span id="ckStandard">ckStandard</span></li>
+<li>
+<span id="ckPrimary">ckPrimary</span></li>
+</ul>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TProc"></span><code><strong>TProc</strong> = reference to procedure();</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="itemcode"><span id="TTimerId"></span><code><strong>TTimerId</strong> = Int64;</code></td>
+</tr>
+<tr><td colspan="1">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

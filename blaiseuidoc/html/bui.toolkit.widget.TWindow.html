@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.toolkit.widget: Class TWindow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="TWindow"></span><h1 class="cio">Class TWindow</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.toolkit.widget.html">bui.toolkit.widget</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TWindow = class(<a class="normal" href="bui.platform.IPlatformWindowSink.html">IPlatformWindowSink</a>)</code></p>
+<h2 class="description">Description</h2>
+<div class="nodescription">No description available, ancestor IPlatformWindowSink description follows</div><p>
+Implemented by the toolkit; called by a backend for one window.</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">IInterface</li>
+<li class="ancestor"><a class="normal" href="bui.platform.IPlatformWindowSink.html">IPlatformWindowSink</a></li>
+<li class="thisitem">TWindow</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.TWindow.html#Closed">Closed</a></strong>: TNotifySignal;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code><strong><a href="bui.toolkit.widget.TWindow.html#ActiveChanged">ActiveChanged</a></strong>: TSignal&lt;Boolean&gt;;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>constructor <strong><a href="bui.toolkit.widget.TWindow.html#Create">Create</a></strong>(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>; const ATitle: string; AWidth, AHeight: Float32);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Show">Show</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Close">Close</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#SetRoot">SetRoot</a></strong>(ARoot: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#AddCommand">AddCommand</a></strong>(ACommand: <a href="bui.toolkit.command.TCommand.html">TCommand</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#InvalidateRect">InvalidateRect</a></strong>(const AWindowRect: TRectF);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#InvalidateAll">InvalidateAll</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#RequestLayout">RequestLayout</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#FocusWidget">FocusWidget</a></strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AFromKeyboard: Boolean);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#ShowPopup">ShowPopup</a></strong>(APopup: <a href="bui.toolkit.widget.TPopup.html">TPopup</a>; const AAnchor: TRectF; APlacement: <a href="bui.toolkit.widget.html#TPopupPlacement">TPopupPlacement</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#ClosePopup">ClosePopup</a></strong>(APopup: <a href="bui.toolkit.widget.TPopup.html">TPopup</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#CloseTransientPopups">CloseTransientPopups</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#PopupCount">PopupCount</a></strong>(): Int;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#Popup">Popup</a></strong>(AIndex: Int): <a href="bui.toolkit.widget.TPopup.html">TPopup</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#TopPopup">TopPopup</a></strong>(): <a href="bui.toolkit.widget.TPopup.html">TPopup</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#CurrentTooltip">CurrentTooltip</a></strong>(): <a href="bui.toolkit.widget.TTooltipPopup.html">TTooltipPopup</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#RefreshTooltip">RefreshTooltip</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#UpdateTextInputState">UpdateTextInputState</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#SetCapture">SetCapture</a></strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#IsMacStyle">IsMacStyle</a></strong>(): Boolean;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#BeginDrag">BeginDrag</a></strong>(AData: <a href="bui.toolkit.widget.TDragData.html">TDragData</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#CancelDrag">CancelDrag</a></strong>();</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#CurrentDrag">CurrentDrag</a></strong>(): <a href="bui.toolkit.widget.TDragData.html">TDragData</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#BuildSemantics">BuildSemantics</a></strong>(): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#SetCursorShape">SetCursorShape</a></strong>(AShape: <a href="bui.platform.html#TCursorShape">TCursorShape</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#Backend">Backend</a></strong>(): <a href="bui.platform.IPlatform.html">IPlatform</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Pointer">Pointer</a></strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Wheel">Wheel</a></strong>(const E: <a href="bui.platform.events.TWheelEvent.html">TWheelEvent</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Key">Key</a></strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#TextInput">TextInput</a></strong>(const E: <a href="bui.platform.events.TTextInputEvent.html">TTextInputEvent</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Resized">Resized</a></strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#ScaleChanged">ScaleChanged</a></strong>(AScale: Float32);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#Frame">Frame</a></strong>(ATimestampNs: Int64);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#FocusChanged">FocusChanged</a></strong>(AFocused: Boolean);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.toolkit.widget.TWindow.html#CloseRequested">CloseRequested</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#GpuRenderer">GpuRenderer</a></strong>(): <a href="bui.toolkit.widget.IWindowGpuRenderer.html">IWindowGpuRenderer</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.toolkit.widget.TWindow.html#RendererName">RendererName</a></strong>(): string;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Root">Root</a></strong>: <a href="bui.toolkit.widget.TWidget.html">TWidget</a> read FRoot;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Focus">Focus</a></strong>: <a href="bui.toolkit.widget.TWidget.html">TWidget</a> read FFocus;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#FocusVisible">FocusVisible</a></strong>: Boolean read FFocusVisible;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#ScaleFactor">ScaleFactor</a></strong>: Float32 read FScale;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Size">Size</a></strong>: TSizeF read FSize;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#PlatformWindow">PlatformWindow</a></strong>: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a> read FPlatformWindow;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Application">Application</a></strong>: <a href="bui.toolkit.widget.TApplication.html">TApplication</a> read FApp;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Title">Title</a></strong>: string read FTitle write SetTitle;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#IsClosed">IsClosed</a></strong>: Boolean read FClosed;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#FrameCount">FrameCount</a></strong>: Int read FFrameCount;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#Background">Background</a></strong>: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a> read FBackground write FBackground;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#KeyPreview">KeyPreview</a></strong>: <a href="bui.toolkit.widget.html#TKeyPreview">TKeyPreview</a> read FKeyPreview write FKeyPreview;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#CloseQuery">CloseQuery</a></strong>: <a href="bui.toolkit.widget.html#TCloseQuery">TCloseQuery</a> read FCloseQuery write FCloseQuery;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#RenderThreads">RenderThreads</a></strong>: Int read FRenderThreads write FRenderThreads;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>property <strong><a href="bui.toolkit.widget.TWindow.html#BandMinArea">BandMinArea</a></strong>: Int read FBandMinArea write FBandMinArea;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Closed"></span><code><strong>Closed</strong>: TNotifySignal;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Fired after the window closes (the application drops it).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ActiveChanged"></span><code><strong>ActiveChanged</strong>: TSignal&lt;Boolean&gt;;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The window became the active one (True) or stopped being it (False): something that may have changed meanwhile, such as the accounts a launcher keeps in a file, can be read again.</p>
+</td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Create"></span><code>constructor <strong>Create</strong>(AApp: <a href="bui.toolkit.widget.TApplication.html">TApplication</a>; const ATitle: string; AWidth, AHeight: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Show"></span><code>procedure <strong>Show</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Close"></span><code>procedure <strong>Close</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetRoot"></span><code>procedure <strong>SetRoot</strong>(ARoot: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="AddCommand"></span><code>procedure <strong>AddCommand</strong>(ACommand: <a href="bui.toolkit.command.TCommand.html">TCommand</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InvalidateRect"></span><code>procedure <strong>InvalidateRect</strong>(const AWindowRect: TRectF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InvalidateAll"></span><code>procedure <strong>InvalidateAll</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RequestLayout"></span><code>procedure <strong>RequestLayout</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FocusWidget"></span><code>procedure <strong>FocusWidget</strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>; AFromKeyboard: Boolean);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ShowPopup"></span><code>procedure <strong>ShowPopup</strong>(APopup: <a href="bui.toolkit.widget.TPopup.html">TPopup</a>; const AAnchor: TRectF; APlacement: <a href="bui.toolkit.widget.html#TPopupPlacement">TPopupPlacement</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Show a popup next to AAnchor (window coordinates).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ClosePopup"></span><code>procedure <strong>ClosePopup</strong>(APopup: <a href="bui.toolkit.widget.TPopup.html">TPopup</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CloseTransientPopups"></span><code>procedure <strong>CloseTransientPopups</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Close the non-modal popups above the topmost modal one.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PopupCount"></span><code>function <strong>PopupCount</strong>(): Int;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Popup"></span><code>function <strong>Popup</strong>(AIndex: Int): <a href="bui.toolkit.widget.TPopup.html">TPopup</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TopPopup"></span><code>function <strong>TopPopup</strong>(): <a href="bui.toolkit.widget.TPopup.html">TPopup</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CurrentTooltip"></span><code>function <strong>CurrentTooltip</strong>(): <a href="bui.toolkit.widget.TTooltipPopup.html">TTooltipPopup</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The tooltip shown for the hovered widget, or nil.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RefreshTooltip"></span><code>procedure <strong>RefreshTooltip</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Ask the hovered widget for its tooltip again, now (its answer has arrived).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="UpdateTextInputState"></span><code>procedure <strong>UpdateTextInputState</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Tell the platform whether the focused widget takes text and where its caret is; text widgets call this when the caret moves.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetCapture"></span><code>procedure <strong>SetCapture</strong>(AWidget: <a href="bui.toolkit.widget.TWidget.html">TWidget</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsMacStyle"></span><code>function <strong>IsMacStyle</strong>(): Boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BeginDrag"></span><code>procedure <strong>BeginDrag</strong>(AData: <a href="bui.toolkit.widget.TDragData.html">TDragData</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Starts a drag inside the window, from the widget holding the pointer (call it from a PointerMove with the button down). Until the button is released, the pointer goes to the IDropTarget widgets under it instead of the source; Escape cancels.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CancelDrag"></span><code>procedure <strong>CancelDrag</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CurrentDrag"></span><code>function <strong>CurrentDrag</strong>(): <a href="bui.toolkit.widget.TDragData.html">TDragData</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The drag in progress, or nil.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BuildSemantics"></span><code>function <strong>BuildSemantics</strong>(): <a href="bui.toolkit.types.TSemanticNode.html">TSemanticNode</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="SetCursorShape"></span><code>procedure <strong>SetCursorShape</strong>(AShape: <a href="bui.platform.html#TCursorShape">TCursorShape</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Backend"></span><code>function <strong>Backend</strong>(): <a href="bui.platform.IPlatform.html">IPlatform</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Pointer"></span><code>procedure <strong>Pointer</strong>(const E: <a href="bui.platform.events.TPointerEvent.html">TPointerEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+IPlatformWindowSink</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Wheel"></span><code>procedure <strong>Wheel</strong>(const E: <a href="bui.platform.events.TWheelEvent.html">TWheelEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Key"></span><code>procedure <strong>Key</strong>(const E: <a href="bui.platform.events.TKeyEvent.html">TKeyEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="TextInput"></span><code>procedure <strong>TextInput</strong>(const E: <a href="bui.platform.events.TTextInputEvent.html">TTextInputEvent</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Resized"></span><code>procedure <strong>Resized</strong>(const ASize: TSizeF);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ScaleChanged"></span><code>procedure <strong>ScaleChanged</strong>(AScale: Float32);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Frame"></span><code>procedure <strong>Frame</strong>(ATimestampNs: Int64);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FocusChanged"></span><code>procedure <strong>FocusChanged</strong>(AFocused: Boolean);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CloseRequested"></span><code>procedure <strong>CloseRequested</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="GpuRenderer"></span><code>function <strong>GpuRenderer</strong>(): <a href="bui.toolkit.widget.IWindowGpuRenderer.html">IWindowGpuRenderer</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The GPU renderer drawing this window, or nil for the software renderer. Chosen at the first frame.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RendererName"></span><code>function <strong>RendererName</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The renderer drawing this window, ready to show: 'Software', or the GPU renderer's name capitalised ('Metal'). Settled at the first call, like GpuRenderer.</p>
+</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Root"></span><code>property <strong>Root</strong>: <a href="bui.toolkit.widget.TWidget.html">TWidget</a> read FRoot;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Focus"></span><code>property <strong>Focus</strong>: <a href="bui.toolkit.widget.TWidget.html">TWidget</a> read FFocus;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FocusVisible"></span><code>property <strong>FocusVisible</strong>: Boolean read FFocusVisible;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ScaleFactor"></span><code>property <strong>ScaleFactor</strong>: Float32 read FScale;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Size"></span><code>property <strong>Size</strong>: TSizeF read FSize;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="PlatformWindow"></span><code>property <strong>PlatformWindow</strong>: <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a> read FPlatformWindow;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Application"></span><code>property <strong>Application</strong>: <a href="bui.toolkit.widget.TApplication.html">TApplication</a> read FApp;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The application the window belongs to (and so its other windows).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Title"></span><code>property <strong>Title</strong>: string read FTitle write SetTitle;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The title bar text; the accessible name of the window.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="IsClosed"></span><code>property <strong>IsClosed</strong>: Boolean read FClosed;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="FrameCount"></span><code>property <strong>FrameCount</strong>: Int read FFrameCount;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Background"></span><code>property <strong>Background</strong>: <a href="bui.toolkit.theme.html#TColorRole">TColorRole</a> read FBackground write FBackground;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="KeyPreview"></span><code>property <strong>KeyPreview</strong>: <a href="bui.toolkit.widget.html#TKeyPreview">TKeyPreview</a> read FKeyPreview write FKeyPreview;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Every key event, presses and releases of modifier keys included, goes here first (see TKeyPreview).</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CloseQuery"></span><code>property <strong>CloseQuery</strong>: <a href="bui.toolkit.widget.html#TCloseQuery">TCloseQuery</a> read FCloseQuery write FCloseQuery;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Asked when the user closes the window from its title bar; False keeps it open. Close() itself does not ask. Nil closes without asking.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="RenderThreads"></span><code>property <strong>RenderThreads</strong>: Int read FRenderThreads write FRenderThreads;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Threads for large repaints: 0 picks the processor count (up to 4); 1 renders on the UI thread only. The pixels are identical either way.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="BandMinArea"></span><code>property <strong>BandMinArea</strong>: Int read FBandMinArea write FBandMinArea;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Damage below this many device pixels renders on one thread.</p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>bui.platform: Interface IPlatform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 0.16.0">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+</head>
+<body>
+<div class="container"><div class="navigation">
+<ul><li><a href="AllUnits.html">Units</a></li><li><a href="ClassHierarchy.html">Class Hierarchy</a></li><li><a href="AllClasses.html">Classes, Interfaces, Objects and Records</a></li><li><a href="AllTypes.html">Types</a></li><li><a href="AllVariables.html">Variables</a></li><li><a href="AllConstants.html">Constants</a></li><li><a href="AllFunctions.html">Functions and Procedures</a></li><li><a href="AllIdentifiers.html">Identifiers</a></li></ul></div><div class="content">
+<span id="IPlatform"></span><h1 class="cio">Interface IPlatform</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section">Fields</div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section">Properties</div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="bui.platform.html">bui.platform</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type IPlatform = interface(IInterface)</code></p>
+<h2 class="description">Description</h2>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">IInterface</li>
+<li class="thisitem">IPlatform</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#Name">Name</a></strong>(): string;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#CreateWindow">CreateWindow</a></strong>(const AOptions: <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>): <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#ScreenCount">ScreenCount</a></strong>(): Int32;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#Screen">Screen</a></strong>(AIndex: Int32): <a href="bui.platform.TScreenInfo.html">TScreenInfo</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#Clipboard">Clipboard</a></strong>(AKind: <a href="bui.platform.html#TClipboardKind">TClipboardKind</a>): <a href="bui.platform.IPlatformClipboard.html">IPlatformClipboard</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#CreateCursor">CreateCursor</a></strong>(AShape: <a href="bui.platform.html#TCursorShape">TCursorShape</a>): <a href="bui.platform.IPlatformCursor.html">IPlatformCursor</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#Settings">Settings</a></strong>(): <a href="bui.platform.TSystemSettings.html">TSystemSettings</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#Capabilities">Capabilities</a></strong>(): <a href="bui.platform.html#TPlatformCapabilities">TPlatformCapabilities</a>;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#WakeChannel">WakeChannel</a></strong>(): <a href="bui.platform.IWakeChannel.html">IWakeChannel</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#NowNs">NowNs</a></strong>(): Int64;</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>function <strong><a href="bui.platform.IPlatform.html#StartTimer">StartTimer</a></strong>(ADelayMs: Int64; AProc: <a href="bui.platform.html#TProc">TProc</a>; ARepeat: Boolean = False): <a href="bui.platform.html#TTimerId">TTimerId</a>;</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.IPlatform.html#StopTimer">StopTimer</a></strong>(AId: <a href="bui.platform.html#TTimerId">TTimerId</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.IPlatform.html#InvokeLater">InvokeLater</a></strong>(AProc: <a href="bui.platform.html#TProc">TProc</a>);</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.IPlatform.html#Run">Run</a></strong>(ASink: <a href="bui.platform.IPlatformAppSink.html">IPlatformAppSink</a>);</code></td>
+</tr>
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.IPlatform.html#Quit">Quit</a></strong>();</code></td>
+</tr>
+<tr class="list2">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><code>procedure <strong><a href="bui.platform.IPlatform.html#OpenUrl">OpenUrl</a></strong>(const AUrl: string);</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Methods</h3>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Name"></span><code>function <strong>Name</strong>(): string;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CreateWindow"></span><code>function <strong>CreateWindow</strong>(const AOptions: <a href="bui.platform.TWindowOptions.html">TWindowOptions</a>): <a href="bui.platform.IPlatformWindow.html">IPlatformWindow</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="ScreenCount"></span><code>function <strong>ScreenCount</strong>(): Int32;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Screen"></span><code>function <strong>Screen</strong>(AIndex: Int32): <a href="bui.platform.TScreenInfo.html">TScreenInfo</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Clipboard"></span><code>function <strong>Clipboard</strong>(AKind: <a href="bui.platform.html#TClipboardKind">TClipboardKind</a>): <a href="bui.platform.IPlatformClipboard.html">IPlatformClipboard</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="CreateCursor"></span><code>function <strong>CreateCursor</strong>(AShape: <a href="bui.platform.html#TCursorShape">TCursorShape</a>): <a href="bui.platform.IPlatformCursor.html">IPlatformCursor</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Settings"></span><code>function <strong>Settings</strong>(): <a href="bui.platform.TSystemSettings.html">TSystemSettings</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Capabilities"></span><code>function <strong>Capabilities</strong>(): <a href="bui.platform.html#TPlatformCapabilities">TPlatformCapabilities</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="WakeChannel"></span><code>function <strong>WakeChannel</strong>(): <a href="bui.platform.IWakeChannel.html">IWakeChannel</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="NowNs"></span><code>function <strong>NowNs</strong>(): Int64;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Monotonic time in nanoseconds; virtual on the headless backend.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="StartTimer"></span><code>function <strong>StartTimer</strong>(ADelayMs: Int64; AProc: <a href="bui.platform.html#TProc">TProc</a>; ARepeat: Boolean = False): <a href="bui.platform.html#TTimerId">TTimerId</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Run AProc on the UI thread after ADelayMs; returns a cancellable id.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="StopTimer"></span><code>procedure <strong>StopTimer</strong>(AId: <a href="bui.platform.html#TTimerId">TTimerId</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="InvokeLater"></span><code>procedure <strong>InvokeLater</strong>(AProc: <a href="bui.platform.html#TProc">TProc</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+Thread-safe: queue AProc to run on the UI thread.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Run"></span><code>procedure <strong>Run</strong>(ASink: <a href="bui.platform.IPlatformAppSink.html">IPlatformAppSink</a>);</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+The event loop; returns after Quit.</p>
+</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="Quit"></span><code>procedure <strong>Quit</strong>();</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<table class="detail wide_list">
+<tr class="list">
+<td class="visibility"><a href="legend.html"><img  src="public.gif" alt="Public" title="Public"></a></td>
+<td class="itemcode"><span id="OpenUrl"></span><code>procedure <strong>OpenUrl</strong>(const AUrl: string);</code></td>
+</tr>
+<tr><td colspan="2">
+&nbsp;</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 0.16.0</a>. </em>
+</span>
+</div></div></body></html>
